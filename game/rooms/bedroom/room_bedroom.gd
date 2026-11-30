@@ -13,6 +13,7 @@ var state: Data = load("res://game/rooms/bedroom/room_bedroom.tres")
 # Add any code you want to setup the stage before the room is shown to the player (e.g. setting
 # character position and facing direction, active walkable area, props visibility, etc.).
 func _on_room_entered() -> void:
+	$Props/Detector.refresh()
 	$Props/Elder.visible = Globals.day in [3, 4]
 	$Props/MotherWake.visible = Globals.day == 5 and not Globals.woke_last_day
 	$Props/Column.visible = "Bedroom" in Globals.columns

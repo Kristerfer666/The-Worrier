@@ -13,7 +13,7 @@ var state: Data = load("res://game/rooms/4_yard/room_4_yard.tres")
 # Add any code you want to setup the stage before the room is shown to the player (e.g. setting
 # character position and facing direction, active walkable area, props visibility, etc.).
 func _on_room_entered() -> void:
-	var gone: bool = Globals.day == 4 and Globals.d4.door_hits >= 6
+	var gone: bool = Globals.day == 4 and Globals.d4.door_hits >= Globals.DOOR_HITS
 	$Props/Background.modulate = Color.BLACK if gone else Color.WHITE
 	for h in $Hotspots.get_children():
 		h.clickable = not gone

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://game/rooms/table_bedroom/props/window/prop_window.tscn" id="d4_0_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/table_bedroom/props/plank_a/prop_plank_a.tscn" id="d4_1_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/table_bedroom/props/plank_b/prop_plank_b.tscn" id="d4_2_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/table_bedroom/props/detector/prop_detector.tscn" id="pd_0_scn"]
 
 [node name="RoomTableBedroom" type="Node2D" unique_id=1310252604]
 script = ExtResource("1_t7v1t")
@@ -48,6 +49,11 @@ position = Vector2(160, 58)
 visible = false
 scale = Vector2(5, 3)
 clickable = false
+
+[node name="Detector" parent="Props" instance=ExtResource("pd_0_scn")]
+position = Vector2(160, 128)
+visible = false
+scale = Vector2(0.75, 0.75)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1205024735]
 

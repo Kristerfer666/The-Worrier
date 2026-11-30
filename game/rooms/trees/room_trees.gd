@@ -54,5 +54,7 @@ func refresh() -> void:
 	$Props/Log1.visible = Globals.logs_on_ground >= 1
 	for i in [2, 3, 4]:
 		get_node("Props/Log%d" % i).visible = Globals.logs_on_ground >= 4
+	for i in [1, 2, 3, 4]:
+		get_node("Props/Plank%d" % i).visible = i in Globals.planks_ground
 
 #endregion

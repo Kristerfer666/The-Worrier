@@ -13,6 +13,7 @@ var state: Data = load("res://game/rooms/table_bedroom/room_table_bedroom.tres")
 # Add any code you want to setup the stage before the room is shown to the player (e.g. setting
 # character position and facing direction, active walkable area, props visibility, etc.).
 func _on_room_entered() -> void:
+	$Props/Detector.refresh()
 	refresh()
 	pass
 

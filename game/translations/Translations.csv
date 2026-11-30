@@ -208,7 +208,7 @@ D4_E_H_BREAK,"Every clay thing in the house: the rice jar, the vase, the bowls, 
 D4_E_H_FIRE,Put every piece into the fire.,把碎片都放进火里。
 D4_E_H_CLAY,Bring me the melted clay.,把化开的陶土拿给我。
 D4_E_H_WINDOW,Seal the window while I work.,我做的时候，你去把窗封上。
-D4_E_H_BALLS,"A fruit from the tree, and an egg from the coop.",树上的果子，鸡窝里的鸡蛋。
+D4_E_H_BALLS,It's on the table. It only needs two balls.,东西在桌上。只差两颗球了。
 D4_E_H_CELLAR,"Put it in the cellar, close to the earth.",把它放到地窖里，贴近大地。
 D4_E_H_DOOR,Seal the door as well. Keep the storm out.,把门也封上。别让风雨进来。
 D4_E_H_WAIT,Someone is out there in the rain. Go to the door.,外面雨里有人。去门口看看。
@@ -218,3 +218,5 @@ D4_E_H_OPEN,Break the door open. Use the hammer!,把门砸开。用锤子！
 D4_E_H_SHELL,The shell... put a flame to it once more.,龟甲……再用火灼一次。
 D4_E_H_ROOF_UP,Go up. Look at the sky.,上去吧。看看天。
 NEXT_DAY,Next day,第二天
+D3_E_H_PICK,The planks are lying by the trees. Bring them in.,木板还在树林那边，拿回来吧。
+Plank,Plank,木板

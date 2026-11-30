@@ -81,6 +81,7 @@ func _reset_state() -> void:
 	tree_state = 0
 	logs_on_ground = 0
 	planks_made = false
+	planks_ground = []
 	columns = []
 	d4 = D4_START.duplicate(true)
 	raining = false
@@ -173,6 +174,7 @@ var axe_taken := false
 var tree_state := 0        ## 0 standing, 1 fallen, 2 chopped into logs (also the Trees background frame)
 var logs_on_ground := 0    ## Logs lying in the Trees room
 var planks_made := false
+var planks_ground: Array = []  ## planks lying in the Trees room (Plank1..Plank4) after chopping
 var columns: Array = []    ## Rooms that have a column: "Bedroom", "Hall", "Storageroom"
 const COLUMN_ROOMS := ["Bedroom", "Hall", "Storageroom"]
 
@@ -194,9 +196,12 @@ const D4_START := {
 	"detector_placed": false, "door_planks": 0,
 	"mother": 0,             # 0 not come, 1 talked through the door + crash, 2 saw the cellar, 3 cried for help, 4 fell
 	"door_hits": 0,
+	"detector_taken": false, # picked up from the table once both balls are on it
 }
 var d4 := D4_START.duplicate(true)
 const CLAY_PARTS := ["storer", "vase", "bowls", "PotA", "PotB"]
+const DOOR_HITS := 4        ## hammer hits to break the sealed door (one door frame each)
+const MOTHER_FALL_HIT := 3   ## the hit on which the storm takes Mother
 const FRAGS_PER_BREAK := 2   ## pieces each container breaks into (the shed has 10 piece props)
 var raining := false
 var storm := false
@@ -377,8 +382,10 @@ func elder_check() -> bool:
 		return true
 	if d4.clay_given and d4.window_planks >= 2 and not d4.told_balls:
 		await say("Elder", "D4_E_B1")
-		await say("Elder", "D4_E_B2")
 		d4.told_balls = true
+		# He puts the unfinished detector on the bedroom table.
+		var det := R.current.get_node_or_null("Props/Detector")
+		if det: await blink(det.refresh)
 		return true
 	return false
 
@@ -398,6 +405,7 @@ func elder_hint() -> String:
 		if logs_on_ground == 4: return "D3_E_H_LOGS"
 		if columns.size() < COLUMN_ROOMS.size(): return "D3_E_H_COLUMNS"
 		if not planks_made: return "D3_E_H_PLANKS"
+		if not planks_ground.is_empty(): return "D3_E_H_PICK"
 		return "D3_E_H_REST"
 	if day == 4:
 		var d := d4
@@ -421,7 +429,7 @@ func elder_hint() -> String:
 		if d.mother == 0: return "D4_E_H_WAIT"
 		if d.mother == 1: return "D4_E_H_SOUND"
 		if d.mother == 2: return "D4_E_H_HELP"
-		if d.door_hits < 6: return "D4_E_H_OPEN"
+		if d.door_hits < DOOR_HITS: return "D4_E_H_OPEN"
 		if d.shell < 6: return "D4_E_H_SHELL"
 		return "D4_E_H_ROOF_UP"
 	return "D3_E_AGAIN"
@@ -432,12 +440,6 @@ func elder_item(item: PopochiuInventoryItem) -> void:
 		item.remove()
 		d4.clay_given = true
 		await say("Elder", "D4_E_C1")
-	elif item.script_name in ["Fruit", "Egg"] and d4.told_balls:
-		item.remove()
-		d4.balls_given.append(item.script_name)
-		if d4.balls_given.size() == 2:
-			await say("Elder", "D4_E_DONE")
-			I.Detector.add()
 	else:
 		await E.command_fallback()
 

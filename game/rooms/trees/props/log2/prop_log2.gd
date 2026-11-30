@@ -18,7 +18,7 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 	if item.script_name == "Axe" and Globals.logs_on_ground == 1:
 		Globals.logs_on_ground = 0
 		Globals.planks_made = true
-		I.Plank.add(4)
+		Globals.planks_ground = [1, 2, 3, 4]  # they fall on the ground; click each to pick it up
 		R.Trees.refresh()
 	else:
 		await E.command_fallback()

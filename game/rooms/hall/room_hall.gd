@@ -70,10 +70,12 @@ func refresh() -> void:
 	# The door sits behind the hall background, in the gap left for it.
 	# Frame 0 normal, 1 one plank, 2 sealed, 3-6 broken by the hammer.
 	var hits: int = d.door_hits
+	# Once the door is broken, the yard is gone: the door leads nowhere.
+	$Hotspots/Door.clickable = not (Globals.day == 4 and hits >= Globals.DOOR_HITS)
 	if Globals.day != 4:
 		$Props/FrontDoor.current_frame = 0
 	elif hits > 0:
-		$Props/FrontDoor.current_frame = [3, 3, 4, 4, 5, 6][mini(hits, 6) - 1]
+		$Props/FrontDoor.current_frame = 2 + mini(hits, Globals.DOOR_HITS)  # a new crack every hit
 	else:
 		$Props/FrontDoor.current_frame = mini(d.door_planks, 2)
 
@@ -90,10 +92,6 @@ func _day4_door_scene() -> void:
 		Globals.flash()
 		await Globals.shake(4.0, 1.2)
 		d.mother = 1
-	# After seeing the fallen balls: she cries for help at the door.
-	elif d.mother == 2:
-		await Globals.say("Mother", "D4_M_HELP")
-		d.mother = 3
 
 
 ## Hammering the sealed door open. It takes 6 hits; on the 4th, the storm takes Mother.
@@ -102,11 +100,10 @@ func hit_door() -> void:
 	d.door_hits += 1
 	refresh()
 	await Globals.shake(2.0, 0.2)
-	if d.door_hits == 4:
+	if d.door_hits == Globals.MOTHER_FALL_HIT:
 		Globals.storm = true
 		Globals.flash()
 		await Globals.shake(5.0, 1.5)
-		await Globals.say("Mother", "D4_M_FALL")
 		d.mother = 4
 
 #endregion

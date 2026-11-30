@@ -9,8 +9,8 @@ extends PopochiuHotspot
 # When the hotspot is clicked
 func _on_click() -> void:
 	# Replace the call to E.command_fallback() with your own logic.
-	if Globals.day == 4 and Globals.d4.door_planks >= 2 and Globals.d4.door_hits < 6:
-		return  # sealed
+	if Globals.day == 4 and Globals.d4.door_planks >= 2:
+		return  # sealed, or broken open onto nothing: the yard is gone
 	R.goto_room("4Yard")
 	# Example: make the player walk to this hotspot, face it, then say something:
 #	await C.player.walk_to_clicked()
@@ -54,7 +54,7 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 		d.door_planks += 1
 		await Globals.shake(1.0, 0.15)
 		R.Hall.refresh()
-	elif Globals.day == 4 and item.script_name == "Hammer" and d.mother >= 3 and d.door_hits < 6:
+	elif Globals.day == 4 and item.script_name == "Hammer" and d.mother >= 3 and d.door_hits < Globals.DOOR_HITS:
 		await R.Hall.hit_door()
 	else:
 		await E.command_fallback()

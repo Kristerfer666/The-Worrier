@@ -4,8 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://nsv62m4nhrg8" path="res://game/rooms/trees/props/back/prop_back.tscn" id="2_binhm"]
 [ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="3_05oqt"]
 [ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="4_1egif"]
-[ext_resource type="PackedScene" path="res://game/rooms/trees/props/background/prop_background.tscn" id="90_bg"]
+[ext_resource type="PackedScene" uid="uid://ds54asj645gwv" path="res://game/rooms/trees/props/background/prop_background.tscn" id="90_bg"]
 [ext_resource type="Texture2D" uid="uid://dst8q8o6phsf8" path="res://Assets/Background (in Process)/trees_sheet.png" id="91_bg"]
+[ext_resource type="PackedScene" path="res://game/rooms/trees/props/axe/prop_axe.tscn" id="axe_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/trees/props/standing_tree/prop_standing_tree.tscn" id="d3_1_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/trees/props/fallen_tree/prop_fallen_tree.tscn" id="d3_2_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/trees/props/log1/prop_log1.tscn" id="d3_3_scn"]
@@ -13,7 +14,10 @@
 [ext_resource type="PackedScene" path="res://game/rooms/trees/props/log3/prop_log3.tscn" id="d3_5_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/trees/props/log4/prop_log4.tscn" id="d3_6_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/trees/props/fruit/prop_fruit.tscn" id="d4_0_scn"]
-[ext_resource type="PackedScene" path="res://game/rooms/trees/props/axe/prop_axe.tscn" id="axe_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/trees/props/plank1/prop_plank1.tscn" id="pd_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/trees/props/plank2/prop_plank2.tscn" id="pd_1_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/trees/props/plank3/prop_plank3.tscn" id="pd_2_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/trees/props/plank4/prop_plank4.tscn" id="pd_3_scn"]
 
 [node name="RoomTrees" type="Node2D" unique_id=137294004]
 script = ExtResource("1_exkmp")
@@ -31,42 +35,68 @@ position = Vector2(160, 170)
 script = ExtResource("3_05oqt")
 target_room = "5Yard"
 texture = ExtResource("4_1egif")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
 [node name="Background" parent="Props" unique_id=1290478348 instance=ExtResource("90_bg")]
 position = Vector2(160, 90)
 texture = ExtResource("91_bg")
 frames = 3
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
-[node name="StandingTree" parent="Props" instance=ExtResource("d3_1_scn")]
+[node name="StandingTree" parent="Props" unique_id=1588794479 instance=ExtResource("d3_1_scn")]
 position = Vector2(261, 89)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
-[node name="FallenTree" parent="Props" instance=ExtResource("d3_2_scn")]
+[node name="FallenTree" parent="Props" unique_id=206253297 instance=ExtResource("d3_2_scn")]
+visible = false
 position = Vector2(152, 155)
-visible = false
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
-[node name="Log1" parent="Props" instance=ExtResource("d3_3_scn")]
+[node name="Log1" parent="Props" unique_id=2087151502 instance=ExtResource("d3_3_scn")]
+visible = false
 position = Vector2(110, 152)
-visible = false
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
-[node name="Log2" parent="Props" instance=ExtResource("d3_4_scn")]
-position = Vector2(138, 160)
+[node name="Log2" parent="Props" unique_id=906968475 instance=ExtResource("d3_4_scn")]
 visible = false
+position = Vector2(143, 156)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
-[node name="Log3" parent="Props" instance=ExtResource("d3_5_scn")]
+[node name="Log3" parent="Props" unique_id=1958012559 instance=ExtResource("d3_5_scn")]
+visible = false
 position = Vector2(166, 152)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="Log4" parent="Props" unique_id=1620196792 instance=ExtResource("d3_6_scn")]
+visible = false
+position = Vector2(195, 156)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="Fruit" parent="Props" unique_id=1340610400 instance=ExtResource("d4_0_scn")]
+visible = false
+position = Vector2(34, 109)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="Axe" parent="Props" unique_id=179798648 instance=ExtResource("axe_scn")]
+position = Vector2(267, 151)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="Plank1" parent="Props" instance=ExtResource("pd_0_scn")]
+position = Vector2(84, 150)
 visible = false
 
-[node name="Log4" parent="Props" instance=ExtResource("d3_6_scn")]
-position = Vector2(194, 160)
+[node name="Plank2" parent="Props" instance=ExtResource("pd_1_scn")]
+position = Vector2(102, 156)
 visible = false
 
-[node name="Fruit" parent="Props" instance=ExtResource("d4_0_scn")]
-position = Vector2(186, 88)
+[node name="Plank3" parent="Props" instance=ExtResource("pd_2_scn")]
+position = Vector2(120, 150)
 visible = false
 
-[node name="Axe" parent="Props" instance=ExtResource("axe_scn")]
-position = Vector2(40, 152)
+[node name="Plank4" parent="Props" instance=ExtResource("pd_3_scn")]
+position = Vector2(138, 156)
+visible = false
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=681664159]
 

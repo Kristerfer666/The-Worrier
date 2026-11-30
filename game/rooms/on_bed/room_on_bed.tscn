@@ -3,11 +3,12 @@
 [ext_resource type="Script" uid="uid://b1ye3ge5dbbsg" path="res://game/rooms/on_bed/room_on_bed.gd" id="1_gtgaj"]
 [ext_resource type="PackedScene" uid="uid://dofbageidutma" path="res://game/rooms/on_bed/hotspots/door/hotspot_door.tscn" id="2_bahv0"]
 [ext_resource type="PackedScene" uid="uid://p4j2jjn861pp" path="res://game/rooms/on_bed/props/background/prop_background.tscn" id="2_h62ni"]
-[ext_resource type="Texture2D" uid="uid://dq3i0x6gtjms8" path="res://Assets/Background (in Process)/OnBed_Basic.png" id="3_xf8da"]
+[ext_resource type="Texture2D" uid="uid://odp4hfcfahd2" path="res://Assets/OnBed.png" id="3_alpfl"]
 [ext_resource type="PackedScene" path="res://game/rooms/on_bed/props/sleep/prop_sleep.tscn" id="d1_0_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/on_bed/props/column/prop_column.tscn" id="d3_0_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/on_bed/props/elder/prop_elder.tscn" id="d3_1_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/on_bed/props/mother_wake/prop_mother_wake.tscn" id="d5_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/on_bed/props/detector/prop_detector.tscn" id="pd_0_scn"]
 
 [node name="RoomOnBed" type="Node2D" unique_id=574120962]
 script = ExtResource("1_gtgaj")
@@ -22,7 +23,7 @@ height = 180
 
 [node name="Background" parent="Props" unique_id=1128898117 instance=ExtResource("2_h62ni")]
 position = Vector2(160, 90)
-texture = ExtResource("3_xf8da")
+texture = ExtResource("3_alpfl")
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 baseline = -1000
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
@@ -39,14 +40,19 @@ obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector
 clickable = false
 
 [node name="Elder" parent="Props" unique_id=1243848618 instance=ExtResource("d3_1_scn")]
-visible = false
-position = Vector2(160, 90)
+position = Vector2(95, 134)
+scale = Vector2(0.8, 0.8)
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
 [node name="MotherWake" parent="Props" unique_id=801486720 instance=ExtResource("d5_0_scn")]
 visible = false
 position = Vector2(160, 90)
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="Detector" parent="Props" instance=ExtResource("pd_0_scn")]
+position = Vector2(66, 100)
+visible = false
+scale = Vector2(0.3, 0.3)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=168230099]
 

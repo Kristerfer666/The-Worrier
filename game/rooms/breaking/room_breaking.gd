@@ -49,7 +49,8 @@ func _on_restore_from_savegame() -> void:
 func refresh() -> void:
 	$Props/HayPile.visible = not Globals.d4.hay_taken
 	var s: int = Globals.d4.shell
-	$Props/Shell.visible = s in [3, 4, 5]
-	$Props/Shell.current_frame = {3: 1, 4: 2, 5: 3}.get(s, 0)
+	# Frames: 0 normal, 1 heated, 2 hammered, 3 cracked, 4 broken.
+	$Props/Shell.visible = s >= 3
+	$Props/Shell.current_frame = clampi(s - 2, 0, 4)
 
 #endregion
