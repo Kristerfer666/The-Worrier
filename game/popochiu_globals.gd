@@ -19,6 +19,7 @@ func _ready() -> void:
 	update_filter()
 	_setup_rain()
 	_setup_weather_sound()
+	_setup_ambience()
 	if OS.is_debug_build() and settings.debug_start_day > 1:
 		_debug_first_jump.call_deferred()
 
@@ -483,6 +484,7 @@ func _process(delta: float) -> void:
 	_lightning(delta)
 	_weather_sound(delta)
 	_chicken_sounds(delta)
+	_ambience(delta)
 	if not _rain: return
 	var show_rain: bool = day == 4 and raining and not doomsday_black and is_instance_valid(R.current) and R.current.script_name in OUTDOOR
 	_rain.visible = show_rain
@@ -549,7 +551,8 @@ func thunder(volume_db := 0.0, pitch := 1.0, delay := 0.0) -> void:
 	p.play()
 
 
-## Chickens cluck now and then in the coop (and faintly from the near yard), but not in the rain.
+## Chickens cluck now and then: loud in the coop, quieter in every other outdoor room, never
+## indoors or in the rain.
 ## Chicken sounds by IMadeIt (OpenGameArt), CC-BY 3.0 - see CREDITS.md. Mostly calm clucks, sometimes a squawk.
 const CLUCKS := [preload("res://Assets/Audio/chicken_clucks.wav"), preload("res://Assets/Audio/chicken_clucks.wav"), preload("res://Assets/Audio/chicken_clucks.wav"), preload("res://Assets/Audio/chicken_squawk.wav")]
 var _cluck_t := 1.0
@@ -557,7 +560,7 @@ var _cluck_t := 1.0
 func _chicken_sounds(delta: float) -> void:
 	if not (E.in_room and is_instance_valid(R.current)): return
 	var room: String = R.current.script_name
-	if not room in ["Coop", "4Yard"] or raining or chickens_gone.size() >= 3:
+	if not room in OUTDOOR or rainy() or day == 2 or chickens_gone.size() >= 3:
 		return
 	_cluck_t -= delta
 	if _cluck_t > 0.0: return
@@ -569,6 +572,125 @@ func _chicken_sounds(delta: float) -> void:
 	add_child(p)
 	p.finished.connect(p.queue_free)
 	p.play()
+
+
+# ---- Music and ambience ------------------------------------------------------------------------
+## Music: "Mysterious String Quintet" by Shane Ivers (silvermansound.com), CC BY 4.0. See CREDITS.md.
+const MUSIC := preload("res://Assets/Audio/music_mysterious_string_quintet.mp3")
+const CICADAS := preload("res://Assets/Audio/cicadas_loop.wav")
+const BIRDS := [preload("res://Assets/Audio/bird_1.wav"), preload("res://Assets/Audio/bird_2.wav"), preload("res://Assets/Audio/bird_3.wav"), preload("res://Assets/Audio/bird_4.wav")]
+var _music: AudioStreamPlayer
+var _cicadas: AudioStreamPlayer
+var _drone: AudioStreamPlayer
+var _bird_t := 3.0
+var _music_wait := -1.0   ## seconds until the song (re)starts; -1 = not counting yet
+const BEDROOM := ["OnBed", "Bedroom"]
+const DRONE := preload("res://Assets/Audio/day2_drone_loop.wav")
+const SCREECHES := [preload("res://Assets/Audio/screech_chicken.wav"), preload("res://Assets/Audio/screech_bird_1.wav"), preload("res://Assets/Audio/screech_bird_2.wav")]
+var _screech_t := 6.0
+
+func _setup_ambience() -> void:
+	_music = AudioStreamPlayer.new()
+	_music.stream = MUSIC
+	add_child(_music)
+	_cicadas = AudioStreamPlayer.new()
+	_cicadas.stream = CICADAS
+	add_child(_cicadas)
+	_drone = AudioStreamPlayer.new()
+	_drone.stream = DRONE
+	add_child(_drone)
+
+
+## Fades a looping sound in (playing at [param target_db]) or out (then stops it).
+func _fade(p: AudioStreamPlayer, on: bool, target_db: float, delta: float) -> void:
+	var speed: float = settings.ambience_fade_speed * delta
+	if on:
+		if not p.playing:
+			p.volume_db = -50.0
+			p.play()
+		p.volume_db = move_toward(p.volume_db, target_db, speed)
+	elif p.playing:
+		p.volume_db = move_toward(p.volume_db, -50.0, speed)
+		if p.volume_db <= -49.0: p.stop()
+
+
+func _one_shot(stream: AudioStream, volume_db: float, pitch := 1.0) -> void:
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	p.pitch_scale = pitch
+	p.volume_db = volume_db
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+
+
+func _ambience(delta: float) -> void:
+	if not _music: return
+	var room: String = R.current.script_name if is_instance_valid(R.current) else ""
+	var dry := not rainy() and not doomsday_black
+	_music_rules(delta, room, dry)
+	_day2_sounds(delta, room)
+	# Cicadas and birds: every room while it's dry - but not on Day 2.
+	var nature := dry and day != 2
+	_fade(_cicadas, nature, settings.cicada_volume_db, delta)
+	if not (nature and E.in_room): return
+	_bird_t -= delta
+	if _bird_t > 0.0: return
+	_bird_t = randf_range(settings.bird_gap.x, settings.bird_gap.y)
+	_one_shot(BIRDS.pick_random(), settings.bird_volume_db + randf_range(-4.0, 0.0), randf_range(0.85, 1.2))
+
+
+## The song: never on waking. It starts [member GameSettings.music_start_delay] seconds after the
+## player leaves the bedroom, fades out gently near its end, and fades out when he goes back to bed.
+## No music on Day 2 or in the rain.
+func _music_rules(delta: float, room: String, dry: bool) -> void:
+	var allowed: bool = dry and day != 2 and E.in_room and room != "" and not room in BEDROOM and room != "Eclipse"
+	var fade_speed: float = 50.0 / maxf(0.1, settings.music_fade_time) * delta
+	if _music.playing:
+		var left: float = MUSIC.get_length() - _music.get_playback_position()
+		var target: float = settings.music_volume_db if allowed and left > settings.music_fade_time else -50.0
+		_music.volume_db = move_toward(_music.volume_db, target, fade_speed)
+		if target <= -50.0 and _music.volume_db <= -49.0:
+			_music.stop()
+			_music_wait = settings.music_repeat_gap if allowed else -1.0
+		return
+	if room in BEDROOM or not allowed:
+		_music_wait = -1.0  # leaving the bedroom starts the count again
+		return
+	if _music_wait < 0.0:
+		if _music_wait == -1.0: _music_wait = settings.music_start_delay
+		else: return  # played once today and repeating is off
+	_music_wait -= delta
+	if _music_wait <= 0.0:
+		_music_wait = -2.0 if settings.music_repeat_gap < 0.0 else -1.0
+		_music.volume_db = -50.0
+		_music.play()
+
+
+## Day 2: no music or nature sounds. Animals screech now and then, and a low drone rises with the
+## darkness during the Neighbour's talk, loudest at the eclipse, fading as he faints.
+func _day2_sounds(delta: float, room: String) -> void:
+	var dread := 0.0
+	if day == 2 and is_instance_valid(R.current):
+		if room == "Eclipse":
+			dread = R.current.modulate.v  # fades out as the screen goes black
+		elif sky_dark:
+			dread = 1.0
+		elif room == "5Yard" and d2_talked:
+			dread = clampf((1.0 - R.current.modulate.v) / maxf(0.01, 1.0 - DARK.v), 0.0, 1.0)
+	if dread > 0.01:
+		if not _drone.playing: _drone.play()
+		_drone.volume_db = settings.day2_drone_volume_db + linear_to_db(dread)
+	elif _drone.playing:
+		_drone.stop()
+	if day != 2 or not E.in_room or room == "Eclipse": return
+	_screech_t -= delta
+	if _screech_t > 0.0: return
+	var lo: float = lerpf(settings.day2_screech_gap_start.x, settings.day2_screech_gap_dark.x, dread)
+	var hi: float = lerpf(settings.day2_screech_gap_start.y, settings.day2_screech_gap_dark.y, dread)
+	_screech_t = randf_range(lo, hi)
+	var far: float = 0.0 if room in OUTDOOR else -6.0
+	_one_shot(SCREECHES.pick_random(), settings.day2_screech_volume_db + far + randf_range(-3.0, 0.0), randf_range(0.85, 1.15))
 
 
 ## Silence: no rain, no thunder (the screen has gone black at the end).

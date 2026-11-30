@@ -55,7 +55,7 @@ extends Resource
 
 ## Seconds between chicken sounds (min, max). They're quiet when it rains.
 @export var chicken_sound_gap := Vector2(3.0, 7.0)
-## Loudness in the coop, and from a distance in the near yard.
+## Loudness in the coop, and from a distance in the other outdoor rooms.
 @export var chicken_volume_db := -4.0
 @export var chicken_far_volume_db := -16.0
 
@@ -66,6 +66,31 @@ extends Resource
 @export var eclipse_shake := 2.0
 ## Seconds to fade to black when fainting.
 @export var eclipse_fade_time := 2.0
+
+@export_group("Music and ambience")
+## Background music loudness (very quiet).
+@export var music_volume_db := -20.0
+## Seconds after leaving the bedroom on a new day before the song starts.
+@export var music_start_delay := 10.0
+## Seconds the song takes to fade in, and to fade out (near its end, or on going back to bed).
+@export var music_fade_time := 4.0
+## Seconds of quiet before the song plays again after it ends. -1 = once per day only.
+@export var music_repeat_gap := 60.0
+## Cicadas and birds, in every room while it's dry (they go quiet in the rain and the eclipse).
+@export var cicada_volume_db := -30.0
+@export var bird_volume_db := -24.0
+## Seconds between bird chirps (min, max).
+@export var bird_gap := Vector2(4.0, 12.0)
+## How fast music and ambience fade in and out (decibels per second).
+@export var ambience_fade_speed := 12.0
+
+@export_group("Day 2")
+## The low, uneasy drone at its loudest (when the sky is fully dark and at the eclipse).
+@export var day2_drone_volume_db := -8.0
+## Seconds between animal screeches on Day 2 at the start and when the sky is dark (min, max).
+@export var day2_screech_gap_start := Vector2(10.0, 18.0)
+@export var day2_screech_gap_dark := Vector2(2.0, 5.0)
+@export var day2_screech_volume_db := -10.0
 
 @export_group("Weather sounds")
 ## Loudness of the rain loop, and of the heavier storm loop, in decibels (0 = as made, -6 = half).
