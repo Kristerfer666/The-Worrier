@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ovhdgqokjask" path="res://game/rooms/roof/room_roof.gd" id="1_b60vi"]
 [ext_resource type="PackedScene" uid="uid://dlyntvvbsh003" path="res://game/rooms/roof/props/background/prop_background.tscn" id="2_kcq8w"]
-[ext_resource type="Texture2D" uid="uid://bbwp3nu38lg8l" path="res://Assets/Background (in Process)/Roof.png" id="3_vjkri"]
+[ext_resource type="Texture2D" path="res://Assets/Background (in Process)/Roof_sheet.png" id="3_vjkri"]
 [ext_resource type="PackedScene" uid="uid://7u1mq4bndl35" path="res://game/rooms/roof/hotspots/back/hotspot_back.tscn" id="4_hwwsc"]
 [ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="5_ixo7j"]
 [ext_resource type="Script" path="res://game/Shared/goto_room_hotspot.gd" id="hs_goto"]
@@ -26,6 +26,7 @@ height = 180
 [node name="Background" parent="Props" unique_id=28811529 instance=ExtResource("2_kcq8w")]
 position = Vector2(160, 90)
 texture = ExtResource("3_vjkri")
+frames = 2
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 

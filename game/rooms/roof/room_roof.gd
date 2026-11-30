@@ -51,6 +51,7 @@ func _on_restore_from_savegame() -> void:
 
 #region Day 4 ######################################################################################
 func refresh() -> void:
+	$Props/Background.current_frame = 1 if Globals.day == 4 and Globals.d4.shell == 6 else 0  # eclipse
 	for i in [1, 2, 3, 4]:
 		get_node("Props/HayPatch%d" % i).refresh()
 

@@ -260,6 +260,11 @@ func _ensure_player() -> void:
 
 
 
+## The rain has started (Day 4, after the shell cracks). Rooms with a rain background use frame 1.
+func rainy() -> bool:
+	return day == 4 and raining
+
+
 ## A slow blink to black and back, the same as changing rooms. [param change] runs while the
 ## screen is black (for example, hiding a character who has left).
 func blink(change: Callable) -> void:

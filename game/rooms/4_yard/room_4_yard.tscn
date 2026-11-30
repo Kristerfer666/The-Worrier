@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c0lwrp35esjn1" path="res://game/rooms/4_yard/room_4_yard.gd" id="1_i4kuw"]
 [ext_resource type="PackedScene" uid="uid://bx4jvln6t8jl1" path="res://game/rooms/4_yard/props/background/prop_background.tscn" id="2_f8wa0"]
-[ext_resource type="Texture2D" uid="uid://bwr75nqod33lq" path="res://Assets/Background (in Process)/4yard.png" id="3_01huk"]
+[ext_resource type="Texture2D" path="res://Assets/Background (in Process)/4yard_sheet.png" id="3_01huk"]
 [ext_resource type="PackedScene" uid="uid://cgw126vujsvp7" path="res://game/rooms/4_yard/props/back/prop_back.tscn" id="4_pwdn3"]
 [ext_resource type="PackedScene" uid="uid://b6l48200jqd2" path="res://game/rooms/4_yard/hotspots/cooking_shed/hotspot_cooking_shed.tscn" id="4_vo464"]
 [ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="5_01huk"]
@@ -25,6 +25,7 @@ height = 180
 [node name="Background" parent="Props" unique_id=977816493 instance=ExtResource("2_f8wa0")]
 position = Vector2(160, 90)
 texture = ExtResource("3_01huk")
+frames = 2
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 baseline = -1000
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

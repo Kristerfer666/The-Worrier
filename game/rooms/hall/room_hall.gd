@@ -71,7 +71,9 @@ func refresh() -> void:
 	# Frame 0 normal, 1 one plank, 2 sealed, 3-6 broken by the hammer.
 	var hits: int = d.door_hits
 	# Once the door is broken, the yard is gone: the door leads nowhere.
-	$Hotspots/Door.clickable = not (Globals.day == 4 and hits >= Globals.DOOR_HITS)
+	var gone: bool = Globals.day == 4 and hits >= Globals.DOOR_HITS
+	$Hotspots/Door.clickable = not gone
+	$Props/Background.current_frame = 1 if gone else 0  # through the broken door: the eclipse
 	if Globals.day != 4:
 		$Props/FrontDoor.current_frame = 0
 	elif hits > 0:

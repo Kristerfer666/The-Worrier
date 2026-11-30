@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c00skgvnpbmnv" path="res://game/rooms/bedroom/props/background/prop_background.tscn" id="2_dobob"]
 [ext_resource type="PackedScene" uid="uid://d1jnjbtf1v4ir" path="res://game/rooms/bedroom/hotspots/bed/hotspot_bed.tscn" id="2_mi3jg"]
 [ext_resource type="PackedScene" uid="uid://ciy2pidgn5l33" path="res://game/rooms/bedroom/hotspots/table/hotspot_table.tscn" id="3_3rbvc"]
-[ext_resource type="Texture2D" uid="uid://c4a0polcxlm" path="res://Assets/Background (in Process)/Bedroom.png" id="3_keusb"]
+[ext_resource type="Texture2D" path="res://Assets/Background (in Process)/Bedroom_sheet.png" id="3_keusb"]
 [ext_resource type="PackedScene" uid="uid://gigj6s1dee46" path="res://game/rooms/bedroom/props/back/prop_back.tscn" id="4_b0qso"]
 [ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="5_7u1vy"]
 [ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="5_keusb"]
@@ -27,6 +27,7 @@ height = 180
 [node name="Background" parent="Props" unique_id=1303715432 instance=ExtResource("2_dobob")]
 position = Vector2(160, 90)
 texture = ExtResource("3_keusb")
+frames = 2
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 baseline = -1000
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

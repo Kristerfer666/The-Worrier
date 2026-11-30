@@ -62,6 +62,9 @@ func refresh() -> void:
 	$Props/Mother.visible = Globals.mom in [Globals.Mom.AT_TABLE, Globals.Mom.ATE_RICE] or Globals.day == 5
 	$Props/TeaL.visible = Globals.day == 5
 	$Props/TeaR.visible = Globals.day == 5
+	if not Globals.ending_started:
+		$Props/TeaL.current_frame = 0
+		$Props/TeaR.current_frame = 0
 	# Bowls: 0 empty, 1 rice, 2 soup
 	$Props/BowlL.current_frame = Globals.bowls
 	$Props/BowlR.current_frame = Globals.bowls
@@ -148,9 +151,9 @@ func _ending() -> void:
 		await Globals.say(l[0], l[1])
 	# They drink their tea.
 	await E.wait(1.5)
-	$Props/TeaL.hide()
+	$Props/TeaL.current_frame = 1  # empty cup
 	await E.wait(1.0)
-	$Props/TeaR.hide()
+	$Props/TeaR.current_frame = 1
 	await E.wait(1.0)
 	# Slowly fade to black.
 	var tw := create_tween()
