@@ -4,12 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://4n1uf78bgfio" path="res://game/rooms/breaking/props/background/prop_background.tscn" id="2_mnf4l"]
 [ext_resource type="Texture2D" uid="uid://bl8qhxmttwcvl" path="res://Assets/Background (in Process)/Breaking.png" id="3_q5nn3"]
 [ext_resource type="PackedScene" uid="uid://bdsxvq6t76xms" path="res://game/rooms/breaking/hotspots/back/hotspot_back.tscn" id="4_a7oa6"]
-[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="5_i2rjy"]
-[ext_resource type="Script" path="res://game/Shared/goto_room_hotspot.gd" id="hs_goto"]
+[ext_resource type="Texture2D" uid="uid://57a2rymqkmyy" path="res://Assets/Props/hay.png" id="5_qh6ok"]
 [ext_resource type="PackedScene" uid="uid://d4dxtfs7ji75x" path="res://game/rooms/breaking/hotspots/roof/hotspot_roof.tscn" id="6_vp14a"]
 [ext_resource type="PackedScene" path="res://game/rooms/breaking/props/hay_pile/prop_hay_pile.tscn" id="d4_0_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/breaking/props/shell_spot/prop_shell_spot.tscn" id="d4_1_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/breaking/props/shell/prop_shell.tscn" id="d4_2_scn"]
+[ext_resource type="Script" uid="uid://1crvibgdqop2" path="res://game/Shared/goto_room_hotspot.gd" id="hs_goto"]
 
 [node name="RoomBreaking" type="Node2D" unique_id=312956375]
 script = ExtResource("1_a2e8x")
@@ -28,17 +28,20 @@ texture = ExtResource("3_q5nn3")
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
-[node name="HayPile" parent="Props" instance=ExtResource("d4_0_scn")]
-position = Vector2(45, 148)
-visible = false
-scale = Vector2(0.5, 0.5)
+[node name="HayPile" parent="Props" unique_id=2078842620 instance=ExtResource("d4_0_scn")]
+position = Vector2(123, 125)
+scale = Vector2(2, 2)
+texture = ExtResource("5_qh6ok")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
-[node name="ShellSpot" parent="Props" instance=ExtResource("d4_1_scn")]
+[node name="ShellSpot" parent="Props" unique_id=1664702504 instance=ExtResource("d4_1_scn")]
 position = Vector2(130, 152)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
-[node name="Shell" parent="Props" instance=ExtResource("d4_2_scn")]
-position = Vector2(130, 150)
+[node name="Shell" parent="Props" unique_id=1997642727 instance=ExtResource("d4_2_scn")]
 visible = false
+position = Vector2(130, 150)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=378383882]
 

@@ -41,8 +41,9 @@ const MigrationsPanel = preload(
 const EMPTY_STRING := ""
 
 static var signal_bus := PopochiuSignalBus.new()
-static var ei := EditorInterface
-static var undo_redo: EditorUndoRedoManager = null
+# Looked up by name so exported games (which have no editor) can still compile this script.
+static var ei = Engine.get_singleton("EditorInterface") if Engine.has_singleton("EditorInterface") else null
+static var undo_redo = null  # EditorUndoRedoManager (editor only)
 static var dock: Panel = null
 
 static var _room_scene_path_template := PopochiuResources.ROOMS_PATH.path_join("%s/room_%s.tscn")
@@ -238,7 +239,7 @@ static func show_dialog(dialog: Window, min_size := Vector2i.ZERO) -> void:
 		await dialog.ready
 
 	set_dialog_non_exclusive(dialog)
-	dialog.popup_centered(min_size * EditorInterface.get_editor_scale())
+	dialog.popup_centered(min_size * ei.get_editor_scale())
 
 
 # Type-checking functions
@@ -334,16 +335,16 @@ static func override_font(node: Control, font_name: String, editor_font_name: St
 
 
 static func frame_processed() -> void:
-	await EditorInterface.get_base_control().get_tree().process_frame
+	await ei.get_base_control().get_tree().process_frame
 
 
 static func secs_passed(secs := 1.0) -> void:
-	await EditorInterface.get_base_control().get_tree().create_timer(secs).timeout
+	await ei.get_base_control().get_tree().create_timer(secs).timeout
 
 
 static func filesystem_scanned() -> void:
-	EditorInterface.get_resource_filesystem().scan.call_deferred()
-	await EditorInterface.get_resource_filesystem().filesystem_changed
+	ei.get_resource_filesystem().scan.call_deferred()
+	await ei.get_resource_filesystem().filesystem_changed
 
 
 static func pack_scene(node: Node, path := "") -> int:
