@@ -365,7 +365,46 @@ func elder_check() -> bool:
 
 func elder_click() -> void:
 	if not await elder_check():
-		await say("Elder", "D3_E_AGAIN")
+		await say("Elder", elder_hint())
+
+
+## What 长庐子 says when clicked: a nudge towards the next thing to do today.
+func elder_hint() -> String:
+	if day == 3:
+		if not d3_ate: return "D3_E_H_EAT"
+		if not axe_taken: return "D3_E_H_AXE"
+		if tree_state == 0: return "D3_E_H_TREE"
+		if tree_state == 1: return "D3_E_H_FALLEN"
+		if logs_on_ground == 4: return "D3_E_H_LOGS"
+		if columns.size() < COLUMN_ROOMS.size(): return "D3_E_H_COLUMNS"
+		if not planks_made: return "D3_E_H_PLANKS"
+		return "D3_E_H_REST"
+	if day == 4:
+		var d := d4
+		if not d.wall_broken: return "D4_E_H_WALL"
+		if not d.hay_taken: return "D4_E_H_HAY"
+		if d.roof_hay < 12: return "D4_E_H_ROOF"
+		if d.neighbour == 0: return "D4_E_H_NEIGHBOUR"
+		if d.neighbour == 1: return "D4_E_H_TABLE"
+		if d.shell == 1: return "D4_E_H_HEAT"
+		if d.shell == 2: return "D4_E_H_GROUND"
+		if d.shell == 3: return "D4_E_H_STRIKE"
+		if d.shell == 4: return "D4_E_H_FLAME"
+		if not d.clay_given:
+			if d.clay_made: return "D4_E_H_CLAY"
+			if d.broken.size() < CLAY_PARTS.size(): return "D4_E_H_BREAK"
+			return "D4_E_H_FIRE"
+		if d.window_planks < 2: return "D4_E_H_WINDOW"
+		if d.balls_given.size() < 2: return "D4_E_H_BALLS"
+		if not d.detector_placed: return "D4_E_H_CELLAR"
+		if d.door_planks < 2: return "D4_E_H_DOOR"
+		if d.mother == 0: return "D4_E_H_WAIT"
+		if d.mother == 1: return "D4_E_H_SOUND"
+		if d.mother == 2: return "D4_E_H_HELP"
+		if d.door_hits < 6: return "D4_E_H_OPEN"
+		if d.shell < 6: return "D4_E_H_SHELL"
+		return "D4_E_H_ROOF_UP"
+	return "D3_E_AGAIN"
 
 
 func elder_item(item: PopochiuInventoryItem) -> void:

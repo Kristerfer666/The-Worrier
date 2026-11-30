@@ -187,3 +187,33 @@ D5_M_E3,"Those who say heaven and earth will perish are wrong, and those who say
 D5_M_E4,"The living don't know death, and the dead don't know life. Perish or not, why let it trouble the heart?",生不知死，死不知生；来不知去，去不知来。坏与不坏，吾何容心哉？
 D5_M_E5,"Drink your tea, while it's still warm.",喝茶吧，趁热。
 Ground,Ground,地面
+D3_E_H_EAT,Eat something first. You fainted yesterday.,先吃点东西吧。你昨天才晕过去。
+D3_E_H_AXE,"If it's wood you want, there's an axe out by the trees.",要木头的话，树林那边有把斧头。
+D3_E_H_TREE,That tall tree on the right would give plenty of wood.,右边那棵高树，木头够用了。
+D3_E_H_FALLEN,The tree is down. Now cut it into logs.,树倒了。把它劈成木段吧。
+D3_E_H_LOGS,The logs are lying by the trees. Gather them up.,木段还在树林那边，去捡回来。
+D3_E_H_COLUMNS,"If you fear for the roof, prop it up. The bedroom, the hall, the storeroom.",既然担心屋顶，就把它撑住。卧室、堂屋、储物间各立一根。
+D3_E_H_PLANKS,One log is left. Split it into planks. They may be useful.,还剩一段木头。劈成木板吧，也许用得上。
+D3_E_H_REST,You've done enough today. Rest.,今天做得够多了。歇着吧。
+D4_E_H_WALL,That crack in the storeroom wall... a hammer would open it. There's hay behind it.,储物间墙上那道裂缝……用锤子能凿开。墙后面有干草。
+D4_E_H_HAY,Bring in the hay from behind the wall.,把墙后面的干草拿进来。
+D4_E_H_ROOF,"Climb up and lay the hay on the roof. Three layers, four bundles each.",爬上去，把干草铺在屋顶上。铺三层，每层四捆。
+D4_E_H_NEIGHBOUR,Your neighbour is out in the yard. Go and talk to him.,你邻居在院子里。去和他说说话吧。
+D4_E_H_TABLE,Your neighbour is waiting for you at the table.,你邻居在桌边等你。
+D4_E_H_HEAT,Heat the shell in the fire first.,先把龟甲放在火上烤热。
+D4_E_H_GROUND,"Now lay it on the bare ground, out past the broken wall.",现在把它放到破墙外面的土地上。
+D4_E_H_STRIKE,Strike the shell.,敲一敲龟甲。
+D4_E_H_FLAME,Now put a flame to it.,现在用火去灼它。
+D4_E_H_BREAK,"Every clay thing in the house: the rice jar, the vase, the bowls, the pots. Smash them on the floor of the shed.",家里所有陶器：米缸、米罐、碗、锅。拿到棚子里，在地上摔碎。
+D4_E_H_FIRE,Put every piece into the fire.,把碎片都放进火里。
+D4_E_H_CLAY,Bring me the melted clay.,把化开的陶土拿给我。
+D4_E_H_WINDOW,Seal the window while I work.,我做的时候，你去把窗封上。
+D4_E_H_BALLS,"A fruit from the tree, and an egg from the coop.",树上的果子，鸡窝里的鸡蛋。
+D4_E_H_CELLAR,"Put it in the cellar, close to the earth.",把它放到地窖里，贴近大地。
+D4_E_H_DOOR,Seal the door as well. Keep the storm out.,把门也封上。别让风雨进来。
+D4_E_H_WAIT,Someone is out there in the rain. Go to the door.,外面雨里有人。去门口看看。
+D4_E_H_SOUND,That sound came from below. Look at the earth detector.,那声音是从底下传来的。去看看地动仪。
+D4_E_H_HELP,Someone is crying at the door!,门口有人在哭喊！
+D4_E_H_OPEN,Break the door open. Use the hammer!,把门砸开。用锤子！
+D4_E_H_SHELL,The shell... put a flame to it once more.,龟甲……再用火灼一次。
+D4_E_H_ROOF_UP,Go up. Look at the sky.,上去吧。看看天。

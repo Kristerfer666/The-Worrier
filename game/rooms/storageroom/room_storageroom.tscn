@@ -33,7 +33,7 @@ baseline = -1000
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
 [node name="Back" parent="Props" unique_id=914039225 instance=ExtResource("4_1xs3o")]
-position = Vector2(160, 90)
+position = Vector2(160, 170)
 script = ExtResource("5_n34tc")
 target_room = "Hall"
 texture = ExtResource("6_stdbp")
@@ -50,16 +50,17 @@ clickable = false
 
 [node name="Torch" parent="Props" unique_id=1965878967 instance=ExtResource("d4_0_scn")]
 visible = false
-position = Vector2(160, 90)
+position = Vector2(130, 105)
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-5, -5, -2, -8, 2, -6, 4, -1, 6, 10, 1, 14, -3, 9)
 
 [node name="Hammer" parent="Props" unique_id=725093109 instance=ExtResource("hammer_scn")]
-position = Vector2(160, 90)
+position = Vector2(146, 111)
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
 [node name="WallCrack" parent="Props" unique_id=914032936 instance=ExtResource("cl_0_scn")]
 z_index = -2
-position = Vector2(74, 110)
+position = Vector2(57, 109)
 input_pickable = false
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 clickable = false
