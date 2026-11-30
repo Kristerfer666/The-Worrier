@@ -203,7 +203,7 @@ var d4 := D4_START.duplicate(true)
 const CLAY_PARTS := ["storer", "vase", "bowls", "PotA", "PotB"]
 const DOOR_HITS := 4        ## hammer hits to break the sealed door (one door frame each)
 const MOTHER_FALL_HIT := 3   ## the hit on which the storm takes Mother
-const FRAGS_PER_BREAK := 2   ## pieces each container breaks into (the shed has 10 piece props)
+const FRAGS_PER_BREAK := 1   ## pieces each container breaks into (the shed has 10 piece props, so up to 2)
 var raining := false
 var storm := false
 
