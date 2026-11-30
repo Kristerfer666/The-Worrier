@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0ue0vyrrnuhr" path="res://game/rooms/hall/room_hall.gd" id="1_k6rvm"]
 [ext_resource type="PackedScene" uid="uid://dc8ntau0khj44" path="res://game/rooms/hall/props/background/prop_background.tscn" id="2_insvy"]
-[ext_resource type="Texture2D" path="res://Assets/Background (in Process)/hall_sheet.png" id="3_8naab"]
+[ext_resource type="Texture2D" uid="uid://hky4mvwr35g1" path="res://Assets/Background (in Process)/hall_sheet.png" id="3_8naab"]
 [ext_resource type="PackedScene" uid="uid://ctuk3i6lqhx1c" path="res://game/rooms/hall/hotspots/bedroom/hotspot_bedroom.tscn" id="4_5h4qc"]
 [ext_resource type="PackedScene" uid="uid://cwl1mlx7w8jav" path="res://game/rooms/hall/hotspots/storageroom/hotspot_storageroom.tscn" id="5_5h4qc"]
 [ext_resource type="PackedScene" uid="uid://e6qpt8irv2fr" path="res://game/rooms/hall/hotspots/dining_table/hotspot_dining_table.tscn" id="6_solvg"]
@@ -37,7 +37,7 @@ obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector
 
 [node name="Column" parent="Props" unique_id=491878350 instance=ExtResource("d3_0_scn")]
 visible = false
-position = Vector2(160, 90)
+position = Vector2(219, 72)
 input_pickable = false
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 clickable = false

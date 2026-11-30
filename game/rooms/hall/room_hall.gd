@@ -106,6 +106,7 @@ func hit_door() -> void:
 		Globals.storm = true
 		Globals.flash()
 		await Globals.shake(5.0, 1.5)
+		await Globals.say("Mother", "D4_M_FALL")
 		d.mother = 4
 
 #endregion

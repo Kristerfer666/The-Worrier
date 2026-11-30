@@ -120,10 +120,10 @@ Look up,Look up,抬头看
 D3_E_1,You're awake. Good.,你醒了。那就好。
 D3_E_2,Everyone was shaken by what happened yesterday.,昨天的事，大家都吓坏了。
 D3_E_3,"It happens, now and then. Nobody knows when it will come, or what it brings.",这种事时有发生。没人知道它什么时候来，会带来什么。
-D3_E_4,All we know is that it unsettles the animals.,我们只知道，它会让牲畜不安。
+D3_E_4,All we know is that it is unsettling and abnormal.,我们只知道，它反常，叫人不安。
 D3_E_5,But it is a sign. It must be leading to something.,但这是个征兆，一定预示着什么。
-D3_P_1,What if the sky falls?,万一天塌下来怎么办？
-D3_P_2,What if the earth gives way beneath us?,万一地陷下去怎么办？
+D3_P_1,Is it punishment from the heavens? Is the sky going to crush us?,这是上天的惩罚吗？天要压下来了吗？
+D3_P_2,"It will… it will collapse, the sky above, and the earth that I am standing on.",会的……会塌的，头上的天，还有我脚下的地。
 D3_E_AGAIN,Watch the sky. And look after yourself.,留心天象。也照顾好自己。
 D3_P_HUNGRY,I'm too hungry to swing an axe. I should eat something first.,饿得抡不动斧头了。先吃点东西吧。
 Axe,Axe,斧头
@@ -131,30 +131,30 @@ Log,Log,木头
 Planks,Planks,木板
 Tree,Tree,树
 Fallen tree,Fallen tree,倒下的树
-Chang Luzi,Chang Luzi,长庐子
+Chang Luzi,Zi,长庐子
 DAY_4,Day Four,第四天
 DAY_5,Day Five,第五天
-D4_N_COME,"You look pale. Come, let's sit inside.",你脸色不好。走，进屋坐坐。
-D4_N_1,"You've barely slept, haven't you?",你没怎么睡吧？
-D4_P_N1,The sky went dark. In the middle of the day.,天黑了。大白天的，天黑了。
+D4_N_COME,"You look pale. Come, let's talk.",你脸色不好。来，我们聊聊。
+D4_N_1,"You've been troubled and concerned, haven't you?",你一直心事重重的，是不是？
+D4_P_N1,The sky went dark and the sun is black. In the middle of the day.,天黑了，太阳也是黑的。大白天的。
 D4_N_2,Don't worry about it. Nothing is going to happen.,别担心。什么事都不会有。
-D4_N_3,"The sky is only air, piled up high. It has nothing to fall with.",天不过是积起来的气，没有东西能塌下来。
+D4_N_3,"The sky and stars are only air, piled up high. It has nothing to fall with.",天和星星不过是堆得高高的气，没什么能塌下来的。
 D4_N_4,"And the earth is just soil, packed all the way down. There's nowhere for it to sink to.",地也不过是积起来的土，一直实到底，没地方可陷。
 D4_P_N2,...If you say so.,……但愿如此。
 D4_E_S1,You're still afraid.,你还在害怕。
-D4_P_S1,I can't stop looking at the sky.,我总忍不住看天。
+D4_P_S1,Because we will all be doomed on the day it falls.,因为天塌下来的那天，我们都完了。
 D4_E_S2,Then let us ask it. Take this turtle shell.,那就问问它吧。拿着这块龟甲。
-D4_E_S3,"Heat it in the fire, then lay it on the bare ground outside. For the divination to work, it must be touching nature.",先在火上烤热，再放到外面的土地上。占卜要灵，龟甲得接着地气。
+D4_E_S3,"Heat it in the fire, then lay it on the bare ground outside; it must be touching nature.",先在火上烤热，再放到外面的土地上；它得接着地气。
 D4_E_S4,"Strike it, then put a flame to it. The cracks will tell us what is coming.",敲一敲，再用火去灼。裂纹会告诉我们将来会发生什么。
-D4_P_D1,The shell cracked... and now this rain.,龟甲裂了……接着就下起雨来。
-D4_P_D2,"If the sky can fall, so can the earth. What if it opens up under the house?",天能塌，地也能陷。万一地在屋子底下裂开怎么办？
+D4_P_D1,"The shell just cracked... and now this rain, it is the sign of the collapse of sky.",龟甲刚裂开……接着就下起雨来，这是天要塌的征兆。
+D4_P_D2,"The sky will fall, so can the earth. What if earth just collapse right beneath us?",天会塌，地也会陷。万一地就在我们脚下塌了怎么办？
 D4_E_D1,Then we will listen to the earth.,那我们就听听大地的动静。
-D4_E_D2,"I can make an earth detector. When the ground stirs, the balls drop from the dragons' mouths.",我会做地动仪。地一动，龙嘴里的球就会掉下来。
+D4_E_D2,"I can make a seismoscope. When the ground stirs, the balls will drop from the dragons' mouths.",我会做地动仪。地一动，龙嘴里的球就会掉下来。
 D4_E_D3,"I need clay, melted in the fire. Bring me every piece of clay in this house.",我需要在火里化开的陶土。把家里所有陶器都拿来。
 D4_E_C1,"This will do. While I shape it, seal the window with your planks.",够了。我来塑形，你去用木板把窗封上。
 D4_E_B1,It's nearly done. It only needs two balls.,快好了，只差两颗球。
-D4_E_B2,"One from a tree, and one an egg.",一颗取自树上，一颗用鸡蛋。
-D4_E_DONE,"It's finished. Put it in the cellar, close to the earth.",做好了。把它放到地窖里，贴近大地。
+D4_E_B2,,
+D4_E_DONE,It's finished. Put it in somewhere close to the deep earth.,做好了。把它放到靠近大地深处的地方。
 D4_P_NOT_YET,Not yet. I still need things from outside.,还不行，外面还有东西要拿。
 D4_M_1,"Son? Son, are you in there?",儿啊？儿啊，你在里面吗？
 D4_P_M1,Mother? It's dangerous out there!,娘？外面危险！
@@ -162,8 +162,8 @@ D4_M_2,"You never came with the staff. I was worried, so I came.",你一直没�
 D4_M_3,I brought you some tea. It's still warm.,我给你带了茶，还是热的。
 D4_M_4,"I know you're afraid. Of the sky, and of the earth.",娘知道你害怕。怕天，也怕地。
 D4_M_5,"But I'm here now. Open the door, let me in.",可娘来了。开开门，让娘进去。
-D4_M_CRY,Son! The storm... I can't see!,儿啊！风太大了……我看不见了！
-D4_M_HELP,"Please, open the door! Help me!",求你开开门！救救娘！
+D4_M_CRY,The storm… The land beneath me is falling!,风雨……我脚下的地在塌！
+D4_M_HELP,,
 D4_M_FALL,Ah—!,啊——！
 Hammer,Hammer,锤子
 Hay,Hay,干草

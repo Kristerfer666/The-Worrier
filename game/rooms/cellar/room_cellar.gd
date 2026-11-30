@@ -25,6 +25,8 @@ func _on_room_transition_finished() -> void:
 	# After the crash: the balls have fallen. Mother cries outside, the storm gets worse.
 	if Globals.day == 4 and Globals.d4.mother == 1:
 		Globals.d4.mother = 3   # she is outside in the storm; the door can be broken now
+		await E.wait(1.0)
+		await Globals.say("Mother", "D4_M_CRY")
 		Globals.storm = true
 
 
