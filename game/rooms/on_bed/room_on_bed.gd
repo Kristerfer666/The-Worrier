@@ -55,7 +55,8 @@ func _on_restore_from_savegame() -> void:
 func _show_day_intro() -> void:
 	if Globals.day_intro_shown: return
 	Globals.day_intro_shown = true
-	await G.show_system_text("NEXT_DAY")
+	if Globals.day > 1:  # no caption when the game first starts
+		await G.show_system_text("NEXT_DAY")
 	if Globals.day == 3 and not Globals.d3_intro_done:
 		Globals.d3_intro_done = true
 		await Globals.say("Elder", "D3_E_1")
