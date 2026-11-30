@@ -13,6 +13,7 @@ var state: Data = load("res://game/rooms/5_yard/room_5_yard.tres")
 # Add any code you want to setup the stage before the room is shown to the player (e.g. setting
 # character position and facing direction, active walkable area, props visibility, etc.).
 func _on_room_entered() -> void:
+	$Props/Background.current_frame = 1 if Globals.rainy() else 0  # rain frame
 	$Props/Neighbour.visible = Globals.day in [1, 2] or (Globals.day == 4 and Globals.d4.neighbour == 0)
 	$Props/LookUp.visible = Globals.day == 2 and Globals.sky_dark
 	modulate = Globals.DARK if Globals.day == 2 and Globals.sky_dark else Color.WHITE

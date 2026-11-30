@@ -87,6 +87,7 @@ func _reset_state() -> void:
 	raining = false
 	storm = false
 	woke_last_day = false
+	doomsday_black = false
 	ending_started = false
 
 
@@ -476,14 +477,46 @@ func _setup_rain() -> void:
 	add_child(_rain)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_lightning(delta)
 	if not _rain: return
-	var show_rain: bool = day == 4 and raining and is_instance_valid(R.current) and R.current.script_name in OUTDOOR
+	var show_rain: bool = day == 4 and raining and not doomsday_black and is_instance_valid(R.current) and R.current.script_name in OUTDOOR
 	_rain.visible = show_rain
 	_rain.emitting = show_rain
 	if storm != _rain_storm:
 		_rain_storm = storm
 		_rain.amount = settings.storm_rain_amount if storm else settings.rain_amount
+
+
+# ---- Lightning ---------------------------------------------------------------------------------
+var doomsday_black := false  ## the last asteroid has hit: no more rain or lightning
+var _lightning_t := 0.0
+
+## How close the long day is to its end, from 0 (the rain has just started) to 1 (the sky falls).
+func storm_progress() -> float:
+	var steps := [d4.detector_talk, d4.clay_given, d4.window_planks >= 2, d4.told_balls,
+		d4.detector_placed, d4.door_planks >= 2, d4.mother >= 1, d4.door_hits >= DOOR_HITS, d4.shell >= 6]
+	return steps.count(true) / float(steps.size())
+
+
+## Short lightning flashes once it rains, more and more often towards the end.
+func _lightning(delta: float) -> void:
+	if not (rainy() and not doomsday_black and E.in_room and is_instance_valid(R.current)): return
+	var p := storm_progress()
+	var lo: float = lerpf(settings.lightning_gap_start.x, settings.lightning_gap_end.x, p)
+	var hi: float = lerpf(settings.lightning_gap_start.y, settings.lightning_gap_end.y, p)
+	_lightning_t = minf(_lightning_t - delta, hi)  # the story moved on: don't keep waiting long
+	if _lightning_t > 0.0: return
+	_lightning_t = randf_range(lo, hi)
+	var k: float = settings.lightning_strength_outdoors if R.current.script_name in OUTDOOR else settings.lightning_strength_indoors
+	var room := R.current
+	var tw := create_tween()
+	tw.tween_property(room, "modulate", Color(k, k, k), 0.03)
+	tw.tween_property(room, "modulate", Color.WHITE, 0.07)
+	if randf() < 0.6:  # often a second flicker
+		tw.tween_interval(randf_range(0.04, 0.1))
+		tw.tween_property(room, "modulate", Color(k, k, k) * 0.8, 0.03)
+		tw.tween_property(room, "modulate", Color.WHITE, 0.25)
 
 
 ## Shakes the current room for a moment (crashes, the storm).

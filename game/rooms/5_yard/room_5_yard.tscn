@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="3_f8cys"]
 [ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="4_xko1b"]
 [ext_resource type="PackedScene" uid="uid://c5wdsuo2q2ahc" path="res://game/rooms/5_yard/props/background/prop_background.tscn" id="5_xko1b"]
-[ext_resource type="Texture2D" uid="uid://cp0eqyc5inihr" path="res://Assets/Background (in Process)/5Yard.png" id="6_cn7m7"]
+[ext_resource type="Texture2D" path="res://Assets/Background (in Process)/5Yard_sheet.png" id="6_cn7m7"]
 [ext_resource type="PackedScene" uid="uid://brx48krndgr2u" path="res://game/rooms/5_yard/hotspots/trees/hotspot_trees.tscn" id="7_4etvo"]
 [ext_resource type="PackedScene" uid="uid://bpuxj86rxlpja" path="res://game/rooms/5_yard/hotspots/vegetable_garden/hotspot_vegetable_garden.tscn" id="8_x4ng4"]
 [ext_resource type="Script" uid="uid://1crvibgdqop2" path="res://game/Shared/goto_room_hotspot.gd" id="9_goto"]
@@ -34,6 +34,7 @@ interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 [node name="Background" parent="Props" unique_id=1176181706 instance=ExtResource("5_xko1b")]
 position = Vector2(160, 90)
 texture = ExtResource("6_cn7m7")
+frames = 2
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 

@@ -61,6 +61,27 @@ extends Resource
 ## Seconds to fade to black when fainting.
 @export var eclipse_fade_time := 2.0
 
+@export_group("Lightning")
+## Seconds between lightning flashes right after the rain starts (min, max).
+@export var lightning_gap_start := Vector2(9.0, 14.0)
+## Seconds between flashes at the very end (min, max). It speeds up as the story goes on.
+@export var lightning_gap_end := Vector2(1.0, 2.5)
+## How bright a flash is outdoors / indoors (1 = no flash).
+@export var lightning_strength_outdoors := 2.6
+@export var lightning_strength_indoors := 1.6
+
+@export_group("Doomsday on the roof")
+## Seconds the asteroids rain down before the last one hits.
+@export var doomsday_time := 7.0
+## Seconds between asteroids at the start and at the end of the shower.
+@export var asteroid_gap := Vector2(0.6, 0.08)
+## Seconds an asteroid takes to fall (min, max). Lower is faster.
+@export var asteroid_fall_time := Vector2(0.35, 0.6)
+## Seconds the last asteroid takes to fly into the camera.
+@export var final_asteroid_time := 1.0
+## Seconds of black before waking up.
+@export var final_black_time := 2.0
+
 @export_group("Ending")
 ## Seconds for the final fade to black.
 @export var ending_fade_time := 4.0
