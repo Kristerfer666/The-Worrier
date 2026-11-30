@@ -85,12 +85,19 @@ extends Resource
 @export var ambience_fade_speed := 12.0
 
 @export_group("Day 2")
+## How loud the drone already is when he wakes on Day 2 (0 = silent, 1 = its loudest).
+@export_range(0.0, 1.0) var day2_drone_morning := 0.25
+## The drone also plays through the end of the storm (from the crash in the cellar to the sky
+## falling): how loud it starts (0-1). It rises to its loudest on the roof.
+@export_range(0.0, 1.0) var ending_drone_start := 0.3
 ## The low, uneasy drone at its loudest (when the sky is fully dark and at the eclipse).
 @export var day2_drone_volume_db := -8.0
 ## Seconds between animal screeches on Day 2 at the start and when the sky is dark (min, max).
 @export var day2_screech_gap_start := Vector2(10.0, 18.0)
 @export var day2_screech_gap_dark := Vector2(2.0, 5.0)
 @export var day2_screech_volume_db := -10.0
+## Loudness of Mother's knocking.
+@export var knock_volume_db := -2.0
 
 @export_group("Weather sounds")
 ## Loudness of the rain loop, and of the heavier storm loop, in decibels (0 = as made, -6 = half).

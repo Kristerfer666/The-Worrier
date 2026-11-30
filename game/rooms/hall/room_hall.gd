@@ -89,6 +89,8 @@ func _day4_door_scene() -> void:
 	# Mother arrives in the rain once the door is sealed and the detector is in the cellar.
 	if d.mother == 0 and d.door_planks >= 2 and d.detector_placed:
 		await E.wait(1.0)
+		Globals.knock()  # Mother knocks on the sealed door
+		await E.wait(2.0)
 		for l in [["Mother", "D4_M_1"], ["Player", "D4_P_M1"], ["Mother", "D4_M_2"], ["Mother", "D4_M_3"], ["Mother", "D4_M_4"], ["Mother", "D4_M_5"]]:
 			await Globals.say(l[0], l[1])
 		# Crash, popping, ringing.

@@ -586,7 +586,10 @@ var _bird_t := 3.0
 var _music_wait := -1.0   ## seconds until the song (re)starts; -1 = not counting yet
 const BEDROOM := ["OnBed", "Bedroom"]
 const DRONE := preload("res://Assets/Audio/day2_drone_loop.wav")
-const SCREECHES := [preload("res://Assets/Audio/screech_chicken.wav"), preload("res://Assets/Audio/screech_bird_1.wav"), preload("res://Assets/Audio/screech_bird_2.wav")]
+## Real recordings: the chicken squawk (IMadeIt, CC-BY 3.0) and a crow caw (zeroisnotnull, CC0).
+const SCREECHES := [preload("res://Assets/Audio/screech_chicken.wav"), preload("res://Assets/Audio/screech_crow.wav")]
+## Three knocks on a wooden door (Joseph Sardin, BigSoundBank, CC0).
+const KNOCK := preload("res://Assets/Audio/knock.wav")
 var _screech_t := 6.0
 
 func _setup_ambience() -> void:
@@ -667,8 +670,14 @@ func _music_rules(delta: float, room: String, dry: bool) -> void:
 		_music.play()
 
 
-## Day 2: no music or nature sounds. Animals screech now and then, and a low drone rises with the
-## darkness during the Neighbour's talk, loudest at the eclipse, fading as he faints.
+## Three knocks at the front door.
+func knock() -> void:
+	_one_shot(KNOCK, settings.knock_volume_db)
+
+
+## Day 2: no music or nature sounds. The low drone is there quietly from the morning and rises with
+## the darkness during the Neighbour's talk, loudest at the eclipse, fading as he faints. Animals
+## screech now and then. The drone comes back for the end of the storm.
 func _day2_sounds(delta: float, room: String) -> void:
 	var dread := 0.0
 	if day == 2 and is_instance_valid(R.current):
@@ -678,6 +687,11 @@ func _day2_sounds(delta: float, room: String) -> void:
 			dread = 1.0
 		elif room == "5Yard" and d2_talked:
 			dread = clampf((1.0 - R.current.modulate.v) / maxf(0.01, 1.0 - DARK.v), 0.0, 1.0)
+		dread = maxf(dread, settings.day2_drone_morning) if room != "Eclipse" else dread
+	elif day == 4 and d4.mother >= 1 and not doomsday_black:
+		# The end of the storm: from the crash in the cellar, through the door, to the sky falling.
+		var k: float = 1.0 if d4.shell >= 6 else float(d4.door_hits) / DOOR_HITS * 0.7
+		dread = lerpf(settings.ending_drone_start, 1.0, k)
 	if dread > 0.01:
 		if not _drone.playing: _drone.play()
 		_drone.volume_db = settings.day2_drone_volume_db + linear_to_db(dread)

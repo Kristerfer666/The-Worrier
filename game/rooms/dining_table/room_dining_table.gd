@@ -101,6 +101,8 @@ func place_food(item: PopochiuInventoryItem) -> void:
 	if Globals.day1_food_done() and Globals.mom == Globals.Mom.AWAY:
 		# Mother arrives while the player is at the table; she is in the hall when he leaves.
 		Globals.mom = Globals.Mom.KNOCKED
+		await E.wait(1.0)
+		Globals.knock()  # three knocks at the front door
 
 
 ## The player clicked one of the pots on the table.
