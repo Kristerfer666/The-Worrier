@@ -29,18 +29,24 @@ obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector
 baseline = -1000
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
-[node name="Mother" parent="Props" instance=ExtResource("d1_0_scn")]
-position = Vector2(160, 96)
+[node name="Mother" parent="Props" unique_id=1394091851 instance=ExtResource("d1_0_scn")]
 visible = false
+position = Vector2(160, 90)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
-[node name="Column" parent="Props" instance=ExtResource("d3_0_scn")]
-position = Vector2(120, 72.5)
+[node name="Column" parent="Props" unique_id=491878350 instance=ExtResource("d3_0_scn")]
 visible = false
+position = Vector2(160, 90)
+input_pickable = false
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 clickable = false
 
-[node name="FrontDoor" parent="Props" instance=ExtResource("d4_0_scn")]
-position = Vector2(160, 80)
+[node name="FrontDoor" parent="Props" unique_id=602559259 instance=ExtResource("d4_0_scn")]
 z_index = -2
+position = Vector2(161, 80.00001)
+scale = Vector2(0.65, 0.65)
+input_pickable = false
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 clickable = false
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=897396196]

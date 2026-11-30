@@ -16,6 +16,8 @@ func _on_room_entered() -> void:
 	$Props/PotA.refresh()
 	$Props/PotB.refresh()
 	$Props/RiceVase.visible = not I.RiceVase.in_inventory and not Globals.d4.vase_taken
+	$Props/RiceVase.refresh()
+	$Props/Ground.clickable = Globals.day == 4  # the floor only matters for smashing the clay
 	refresh_clay()
 
 

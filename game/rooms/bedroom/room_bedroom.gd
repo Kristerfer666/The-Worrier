@@ -14,7 +14,7 @@ var state: Data = load("res://game/rooms/bedroom/room_bedroom.tres")
 # character position and facing direction, active walkable area, props visibility, etc.).
 func _on_room_entered() -> void:
 	$Props/Elder.visible = Globals.day in [3, 4]
-	$Props/MotherWake.visible = Globals.day == 5
+	$Props/MotherWake.visible = Globals.day == 5 and not Globals.woke_last_day
 	$Props/Column.visible = "Bedroom" in Globals.columns
 	pass
 

@@ -85,7 +85,9 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 	if ing == "rice":
 		# The vase goes back to its place, empty.
 		var vase := R.get_prop("RiceVase")
-		if vase: vase.show()
+		if vase:
+			vase.refresh()
+			vase.show()
 	pass
 	await _try_cook()
 

@@ -15,7 +15,7 @@ var state: Data = load("res://game/rooms/on_bed/room_on_bed.tres")
 func _on_room_entered() -> void:
 	$Props/Column.visible = "Bedroom" in Globals.columns
 	$Props/Elder.visible = Globals.day in [3, 4]
-	$Props/MotherWake.visible = Globals.day == 5
+	$Props/MotherWake.visible = Globals.day == 5 and not Globals.woke_last_day
 	pass
 
 
@@ -53,7 +53,7 @@ func _on_restore_from_savegame() -> void:
 func _show_day_intro() -> void:
 	if Globals.day_intro_shown: return
 	Globals.day_intro_shown = true
-	await G.show_system_text("DAY_%d" % Globals.day)
+	await G.show_system_text("NEXT_DAY")
 	if Globals.day == 3 and not Globals.d3_intro_done:
 		Globals.d3_intro_done = true
 		await Globals.say("Elder", "D3_E_1")
@@ -69,6 +69,8 @@ func _show_day_intro() -> void:
 		await Globals.say("Mother", "D5_M_1")
 		await Globals.say("Mother", "D5_M_2")
 		await Globals.say("Mother", "D5_M_3")
+		# She goes out to the table.
+		await Globals.blink($Props/MotherWake.hide)
 
 
 func try_sleep() -> void:

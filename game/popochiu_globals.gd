@@ -71,6 +71,7 @@ func _reset_state() -> void:
 	soup_on_table = false
 	mom = Mom.AWAY
 	bowls = 0
+	soup_served = false
 	d2_talked = false
 	sky_dark = false
 	cutscene_lock = false
@@ -99,6 +100,7 @@ func _complete_day_1() -> void:
 	soup_on_table = true
 	mom = Mom.LEFT
 	bowls = 0
+	soup_served = true
 
 
 func _complete_day_2() -> void:
@@ -152,6 +154,7 @@ var soup_on_table := false
 var mom := Mom.AWAY
 ## Both bowls on the dining table: 0 empty, 1 rice, 2 soup.
 var bowls := 0
+var soup_served := false   ## the soup has gone into the bowls, so the pot on the table is empty
 
 # ---- Day 2: the eclipse ---------------------------------------------------------------------
 var d2_talked := false  ## The Neighbour has stopped the player in 5Yard.
@@ -250,6 +253,23 @@ func _ensure_player() -> void:
 	if not is_instance_valid(C.player):
 		C.player = C.get_instance("Player")
 
+
+
+## A slow blink to black and back, the same as changing rooms. [param change] runs while the
+## screen is black (for example, hiding a character who has left).
+func blink(change: Callable) -> void:
+	await PopochiuUtils.t.play_transition(
+		PopochiuConfig.get_tl_default_room_transition(),
+		PopochiuConfig.get_tl_room_transition_duration(),
+		PopochiuConfig.get_tl_room_transition_mode_leave()
+	)
+	change.call()
+	await E.wait(0.3)
+	await PopochiuUtils.t.play_transition(
+		PopochiuConfig.get_tl_default_room_transition(),
+		PopochiuConfig.get_tl_room_transition_duration(),
+		PopochiuConfig.get_tl_room_transition_mode_enter()
+	)
 
 ## Makes a character say a line (a translation key). Works even in rooms without the player in
 ## them: the speaker is added to the room off-screen so the caption can show.

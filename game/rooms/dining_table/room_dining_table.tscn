@@ -74,6 +74,7 @@ obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector
 [node name="Neighbour" parent="Props" instance=ExtResource("d4_0_scn")]
 position = Vector2(160, 50)
 visible = false
+clickable = false
 
 [node name="TeaL" parent="Props" instance=ExtResource("d5_0_scn")]
 position = Vector2(125, 120)

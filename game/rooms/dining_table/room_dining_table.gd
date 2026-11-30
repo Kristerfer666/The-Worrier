@@ -31,8 +31,8 @@ func _on_room_transition_finished() -> void:
 	if Globals.day == 4 and Globals.d4.neighbour == 1:
 		for l in [["Neighbour", "D4_N_1"], ["Player", "D4_P_N1"], ["Neighbour", "D4_N_2"], ["Neighbour", "D4_N_3"], ["Neighbour", "D4_N_4"], ["Player", "D4_P_N2"]]:
 			await Globals.say(l[0], l[1])
-		$Props/Neighbour.hide()
 		Globals.d4.neighbour = 2
+		await Globals.blink($Props/Neighbour.hide)
 
 
 # Called before Popochiu unloads the room.
@@ -67,7 +67,7 @@ func refresh() -> void:
 	$Props/BowlR.current_frame = Globals.bowls
 	# A pot shows empty (frame 0) once its food has been served into the bowls.
 	var rice_served := Globals.mom in [Globals.Mom.ATE_RICE, Globals.Mom.LEFT]
-	var soup_served := Globals.bowls == 2 or Globals.mom == Globals.Mom.LEFT
+	var soup_served: bool = Globals.soup_served
 	$Props/TableRicePot.current_frame = 0 if rice_served else 1
 	$Props/TableSoupPot.current_frame = 0 if soup_served else 2
 
@@ -116,6 +116,7 @@ func serve(dish: String) -> void:
 		refresh()
 	elif dish == "soup" and Globals.mom == Globals.Mom.ATE_RICE and Globals.bowls == 0:
 		Globals.bowls = 2
+		Globals.soup_served = true
 		refresh()
 		await Globals.say("Mother", "D1_M_SOUP_1")
 		await Globals.say("Player", "D1_P_SOUP_1")
@@ -125,9 +126,10 @@ func serve(dish: String) -> void:
 		refresh()
 		await Globals.say("Mother", "D1_M_SOUP_3")
 		await E.wait(0.5)
-		Globals.mom = Globals.Mom.LEFT
-		refresh()
-		await G.show_system_text("D1_MOTHER_LEFT")
+		# Mother goes home.
+		await Globals.blink(func():
+			Globals.mom = Globals.Mom.LEFT
+			refresh())
 
 #endregion
 

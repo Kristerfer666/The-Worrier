@@ -6,7 +6,7 @@ func _on_click() -> void:
 	if Globals.day == 4:
 		await Globals.say("Neighbour", "D4_N_COME")
 		Globals.d4.neighbour = 1
-		hide()
+		await Globals.blink(hide)
 		return
 	if Globals.day == 2:
 		if Globals.sky_dark:

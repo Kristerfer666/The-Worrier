@@ -33,6 +33,7 @@ position = Vector2(170, 135)
 position = Vector2(170, 128)
 visible = false
 scale = Vector2(0.6, 0.6)
+clickable = false
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=5073373]
 

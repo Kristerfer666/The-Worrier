@@ -41,6 +41,7 @@ interaction_polygon = PackedVector2Array(2.0434456, -7.0741425, 2.029789, -3.050
 position = Vector2(157, 51)
 scale = Vector2(0.3, 0.3)
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+clickable = false
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1280245410]
 

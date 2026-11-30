@@ -58,8 +58,8 @@ func mother_arrives() -> void:
 	await Globals.say("Player", "D1_P_ARRIVE_1")
 	await Globals.say("Mother", "D1_M_ARRIVE_2")
 	await E.wait(0.5)
-	$Props/Mother.hide()
 	Globals.mom = Globals.Mom.AT_TABLE
+	await Globals.blink($Props/Mother.hide)
 
 #endregion
 

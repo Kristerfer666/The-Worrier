@@ -36,8 +36,14 @@ func _on_system_text_hidden() -> void:
 
 
 # Called when the mouse enters (hovers) a `clickable`.
+# Anything you can hover does something, so it gets the star cursor. Things that do nothing are
+# set to not clickable and keep the normal cursor. The hover text is only the object's name
+# (no "Use X with Y").
 func _on_mouse_entered_clickable(clickable: PopochiuClickable) -> void:
-	super(clickable)
+	if PopochiuUtils.g.is_blocked: return
+	if not (PopochiuUtils.i.active or is_showing_dialog_line):
+		PopochiuUtils.cursor.show_cursor("active")
+	PopochiuUtils.g.show_hover_text(clickable.description)
 
 
 # Called when the mouse exits a `clickable`.
@@ -47,7 +53,10 @@ func _on_mouse_exited_clickable(clickable: PopochiuClickable) -> void:
 
 # Called when the mouse enters (hovers) an `inventory_item`.
 func _on_mouse_entered_inventory_item(inventory_item: PopochiuInventoryItem) -> void:
-	super(inventory_item)
+	if PopochiuUtils.g.is_blocked: return
+	if not PopochiuUtils.i.active:
+		PopochiuUtils.cursor.show_cursor("active")
+	PopochiuUtils.g.show_hover_text(inventory_item.description)
 
 
 # Called when the mouse exits an `inventory_item`.
