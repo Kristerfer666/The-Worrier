@@ -34,7 +34,7 @@ position = Vector2(160, 96)
 visible = false
 
 [node name="Column" parent="Props" instance=ExtResource("d3_0_scn")]
-position = Vector2(120, 92)
+position = Vector2(120, 72.5)
 visible = false
 clickable = false
 

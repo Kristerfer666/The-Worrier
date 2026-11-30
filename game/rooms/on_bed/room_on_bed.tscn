@@ -31,7 +31,7 @@ interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 position = Vector2(160, 168)
 
 [node name="Column" parent="Props" instance=ExtResource("d3_0_scn")]
-position = Vector2(100, 92)
+position = Vector2(100, 72.5)
 visible = false
 clickable = false
 

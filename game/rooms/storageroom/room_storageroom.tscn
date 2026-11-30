@@ -43,7 +43,7 @@ interaction_polygon = PackedVector2Array(-6.0292625, -2.7902336, -2.0730572, -2.
 
 [node name="Column" parent="Props" unique_id=1391002829 instance=ExtResource("d3_0_scn")]
 visible = false
-position = Vector2(160, 90)
+position = Vector2(250, 72.5)
 input_pickable = false
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 clickable = false
