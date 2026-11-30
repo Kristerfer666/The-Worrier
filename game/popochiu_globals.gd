@@ -127,7 +127,7 @@ func _complete_day_4_first_half() -> void:
 	d4.wall_broken = true
 	d4.crack_hits = 6
 	d4.hay_taken = true
-	d4.roof_hay = 12
+	d4.roof_hay = ROOF_HAY
 	d4.neighbour = 2
 	d4.torch_taken = true
 	d4.shell = 5
@@ -201,6 +201,7 @@ const D4_START := {
 }
 var d4 := D4_START.duplicate(true)
 const CLAY_PARTS := ["storer", "vase", "bowls", "PotA", "PotB"]
+const ROOF_HAY := 8         ## hay bundles to fix the roof: 2 layers of 4 patches
 const DOOR_HITS := 4        ## hammer hits to break the sealed door (one door frame each)
 const MOTHER_FALL_HIT := 3   ## the hit on which the storm takes Mother
 const FRAGS_PER_BREAK := 1   ## pieces each container breaks into (the shed has 10 piece props, so up to 2)
@@ -373,7 +374,7 @@ func fragments_into_fire() -> void:
 ## he is clicked. Returns true if he said something.
 func elder_check() -> bool:
 	if day != 4: return false
-	if d4.shell == 0 and d4.roof_hay >= 12 and d4.neighbour == 2:
+	if d4.shell == 0 and d4.roof_hay >= ROOF_HAY and d4.neighbour == 2:
 		cutscene_lock = true
 		for l in [["Elder", "D4_E_S1"], ["Player", "D4_P_S1"], ["Elder", "D4_E_S2"], ["Elder", "D4_E_S3"], ["Elder", "D4_E_S4"]]:
 			await say(l[0], l[1])
@@ -417,7 +418,7 @@ func elder_hint() -> String:
 		var d := d4
 		if not d.wall_broken: return "D4_E_H_WALL"
 		if not d.hay_taken: return "D4_E_H_HAY"
-		if d.roof_hay < 12: return "D4_E_H_ROOF"
+		if d.roof_hay < ROOF_HAY: return "D4_E_H_ROOF"
 		if d.neighbour == 0: return "D4_E_H_NEIGHBOUR"
 		if d.neighbour == 1: return "D4_E_H_TABLE"
 		if d.shell == 1: return "D4_E_H_HEAT"

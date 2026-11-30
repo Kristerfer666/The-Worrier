@@ -1,6 +1,6 @@
 @tool
 extends PopochiuProp
-## One of the 4 hay patches on the roof. Gets thicker with each layer (3 layers x 4 patches = 12 hay).
+## One of the 4 hay patches on the roof. Gets thicker with each layer (2 layers x 4 patches = 8 hay).
 
 
 func refresh() -> void:

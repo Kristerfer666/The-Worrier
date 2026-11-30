@@ -11,4 +11,4 @@ script = ExtResource("2_scr")
 script_name = "Hay"
 description = "Hay"
 cursor = 10
-max_quantity = 12
+max_quantity = 8
