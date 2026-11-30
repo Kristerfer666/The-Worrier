@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cf784tibiydlh"]
+
+[ext_resource type="Script" uid="uid://blbgmmivbibf" path="res://game/rooms/5_yard/room_5_yard.gd" id="1_10x8i"]
+[ext_resource type="PackedScene" uid="uid://cnx5cp8guj6lw" path="res://game/rooms/5_yard/props/back/prop_back.tscn" id="2_1wlgr"]
+[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="3_f8cys"]
+[ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="4_xko1b"]
+[ext_resource type="PackedScene" uid="uid://c5wdsuo2q2ahc" path="res://game/rooms/5_yard/props/background/prop_background.tscn" id="5_xko1b"]
+[ext_resource type="Texture2D" uid="uid://cp0eqyc5inihr" path="res://Assets/Background (in Process)/5Yard.png" id="6_cn7m7"]
+[ext_resource type="PackedScene" uid="uid://brx48krndgr2u" path="res://game/rooms/5_yard/hotspots/trees/hotspot_trees.tscn" id="7_4etvo"]
+[ext_resource type="PackedScene" uid="uid://bpuxj86rxlpja" path="res://game/rooms/5_yard/hotspots/vegetable_garden/hotspot_vegetable_garden.tscn" id="8_x4ng4"]
+[ext_resource type="Script" uid="uid://1crvibgdqop2" path="res://game/Shared/goto_room_hotspot.gd" id="9_goto"]
+[ext_resource type="PackedScene" path="res://game/rooms/5_yard/props/neighbour/prop_neighbour.tscn" id="d1_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/5_yard/props/look_up/prop_look_up.tscn" id="d2_lookup"]
+
+[node name="Room5Yard" type="Node2D" unique_id=1991712369]
+script = ExtResource("1_10x8i")
+script_name = "5Yard"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=629106483]
+
+[node name="Props" type="Node2D" parent="." unique_id=967149674]
+
+[node name="Back" parent="Props" unique_id=1106279462 instance=ExtResource("2_1wlgr")]
+position = Vector2(160, 170)
+script = ExtResource("3_f8cys")
+target_room = "4Yard"
+texture = ExtResource("4_xko1b")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Background" parent="Props" unique_id=1176181706 instance=ExtResource("5_xko1b")]
+position = Vector2(160, 90)
+texture = ExtResource("6_cn7m7")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Neighbour" parent="Props" unique_id=1800936263 instance=ExtResource("d1_0_scn")]
+position = Vector2(200, 100)
+scale = Vector2(0.9, 0.9)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-18, -50, 21.41507, -52.39054, 18, 50, -18, 50)
+
+[node name="LookUp" parent="Props" instance=ExtResource("d2_lookup")]
+position = Vector2(160, 14)
+visible = false
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=2058734105]
+
+[node name="VegetableGarden" parent="Hotspots" unique_id=645743877 instance=ExtResource("8_x4ng4")]
+position = Vector2(160, 90)
+script = ExtResource("9_goto")
+target_room = "Garden"
+look_at_point = Vector2(-0.5632782, 0.5633087)
+interaction_polygon = PackedVector2Array(62.919556, 22.079956, 63.11261, -16.842438, 163.52908, -17.06974, 160.9942, 91.14436, 116.15192, 90.29941)
+
+[node name="Trees" parent="Hotspots" unique_id=1478719675 instance=ExtResource("7_4etvo")]
+position = Vector2(160, 90)
+script = ExtResource("9_goto")
+target_room = "Trees"
+interaction_polygon = PackedVector2Array(-162.40244, -21.012878, -142.0639, -21.012878, -139.11389, 11.886108, -60.251205, 12.731064, -102.63256, 89.7361, -159.5859, 91.98932)
+
+[node name="Regions" type="Node2D" parent="." unique_id=603030654]
+
+[node name="Markers" type="Node2D" parent="." unique_id=914594735]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1503094571]

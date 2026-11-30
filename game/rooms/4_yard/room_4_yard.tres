@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://fiv2vn13esrg"]
+
+[ext_resource type="Script" path="res://game/rooms/4_yard/room_4_yard_state.gd" id="1_pvmqv"]
+
+[resource]
+resource_name = "4Yard"
+script = ExtResource("1_pvmqv")
+script_name = "4Yard"
+scene = "res://game/rooms/4_yard/room_4_yard.tscn"

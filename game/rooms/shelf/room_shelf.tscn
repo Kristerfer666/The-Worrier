@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cn5vo0va61rar"]
+
+[ext_resource type="Script" uid="uid://dytrdpln0f37p" path="res://game/rooms/shelf/room_shelf.gd" id="1_eb745"]
+[ext_resource type="PackedScene" uid="uid://pr40yasexl1j" path="res://game/rooms/shelf/props/back/prop_back.tscn" id="2_te2wq"]
+[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="3_qydom"]
+[ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="4_nhcwb"]
+[ext_resource type="PackedScene" uid="uid://b74hqdw78l52x" path="res://game/rooms/shelf/props/background/prop_background.tscn" id="5_nhcwb"]
+[ext_resource type="Texture2D" uid="uid://u403w64h8acl" path="res://Assets/Background (in Process)/Shelf.png" id="6_2r6so"]
+[ext_resource type="PackedScene" path="res://game/rooms/shelf/props/rice_storer/prop_rice_storer.tscn" id="d1_0_scn"]
+
+[node name="RoomShelf" type="Node2D" unique_id=89132914]
+script = ExtResource("1_eb745")
+script_name = "Shelf"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=407127669]
+
+[node name="Props" type="Node2D" parent="." unique_id=1125429557]
+
+[node name="Back" parent="Props" unique_id=264907694 instance=ExtResource("2_te2wq")]
+position = Vector2(160, 170)
+script = ExtResource("3_qydom")
+target_room = "Storageroom"
+texture = ExtResource("4_nhcwb")
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Background" parent="Props" unique_id=1832421868 instance=ExtResource("5_nhcwb")]
+position = Vector2(160, 90)
+texture = ExtResource("6_2r6so")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="RiceStorer" parent="Props" instance=ExtResource("d1_0_scn")]
+position = Vector2(100, 94)
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=853736016]
+
+[node name="Regions" type="Node2D" parent="." unique_id=1214281760]
+
+[node name="Markers" type="Node2D" parent="." unique_id=566778617]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1518095889]

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://b5m1b4bm5o6ap"]
+
+[ext_resource type="Script" path="res://game/rooms/dining_table/room_dining_table_state.gd" id="1_40d8q"]
+
+[resource]
+resource_name = "DiningTable"
+script = ExtResource("1_40d8q")
+script_name = "DiningTable"
+scene = "res://game/rooms/dining_table/room_dining_table.tscn"

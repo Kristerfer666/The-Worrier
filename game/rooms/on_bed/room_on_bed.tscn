@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://b67dageutqmvo"]
+
+[ext_resource type="Script" uid="uid://b1ye3ge5dbbsg" path="res://game/rooms/on_bed/room_on_bed.gd" id="1_gtgaj"]
+[ext_resource type="PackedScene" uid="uid://dofbageidutma" path="res://game/rooms/on_bed/hotspots/door/hotspot_door.tscn" id="2_bahv0"]
+[ext_resource type="PackedScene" uid="uid://p4j2jjn861pp" path="res://game/rooms/on_bed/props/background/prop_background.tscn" id="2_h62ni"]
+[ext_resource type="Texture2D" uid="uid://dq3i0x6gtjms8" path="res://Assets/Background (in Process)/OnBed_Basic.png" id="3_xf8da"]
+[ext_resource type="PackedScene" path="res://game/rooms/on_bed/props/sleep/prop_sleep.tscn" id="d1_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/on_bed/props/column/prop_column.tscn" id="d3_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/on_bed/props/elder/prop_elder.tscn" id="d3_1_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/on_bed/props/mother_wake/prop_mother_wake.tscn" id="d5_0_scn"]
+
+[node name="RoomOnBed" type="Node2D" unique_id=574120962]
+script = ExtResource("1_gtgaj")
+script_name = "OnBed"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1550612148]
+
+[node name="Props" type="Node2D" parent="." unique_id=1607066138]
+
+[node name="Background" parent="Props" unique_id=1128898117 instance=ExtResource("2_h62ni")]
+position = Vector2(160, 90)
+texture = ExtResource("3_xf8da")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+baseline = -1000
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Sleep" parent="Props" instance=ExtResource("d1_0_scn")]
+position = Vector2(160, 168)
+
+[node name="Column" parent="Props" instance=ExtResource("d3_0_scn")]
+position = Vector2(100, 92)
+visible = false
+clickable = false
+
+[node name="Elder" parent="Props" instance=ExtResource("d3_1_scn")]
+position = Vector2(265, 125)
+visible = false
+
+[node name="MotherWake" parent="Props" instance=ExtResource("d5_0_scn")]
+position = Vector2(265, 125)
+visible = false
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=168230099]
+
+[node name="Door" parent="Hotspots" unique_id=616290452 instance=ExtResource("2_bahv0")]
+position = Vector2(160, 90)
+baseline = -56
+walk_to_point = Vector2(70.49805, -52.350067)
+look_at_point = Vector2(83.0621, -37.34305)
+interaction_polygon = PackedVector2Array(0.03868103, -33.073864, 24.731853, -40.112698, 39.837772, -39.702698, 39.857, 59.988274, 23.993671, 61.108044, 0.32322693, 50.49698)
+
+[node name="Regions" type="Node2D" parent="." unique_id=369463260]
+
+[node name="Markers" type="Node2D" parent="." unique_id=440633058]
+
+[node name="Characters" type="Node2D" parent="." unique_id=563439928]

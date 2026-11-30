@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c0k1xucnuqwqh"]
+
+[ext_resource type="Script" path="res://game/rooms/4_yard/hotspots/outer_garden/hotspot_outer_garden.gd" id="1_8k4ah"]
+
+[node name="OuterGarden" type="Area2D" unique_id=1477419826]
+script = ExtResource("1_8k4ah")
+script_name = "OuterGarden"
+description = "Outer Garden"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1174870926]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

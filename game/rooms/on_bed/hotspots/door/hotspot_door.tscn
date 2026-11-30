@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dofbageidutma"]
+
+[ext_resource type="Script" path="res://game/rooms/on_bed/hotspots/door/hotspot_door.gd" id="1_e8ube"]
+
+[node name="Door" type="Area2D" unique_id=616290452]
+script = ExtResource("1_e8ube")
+script_name = "Door"
+description = "Door"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=809549907]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

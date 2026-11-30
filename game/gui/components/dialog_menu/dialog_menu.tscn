@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dorijynxxg31i"]
+
+[ext_resource type="Script" uid="uid://b5cpmw10knk05" path="res://game/gui/components/dialog_menu/dialog_menu_custom.gd" id="2_d8486"]
+[ext_resource type="PackedScene" uid="uid://d10qcwcqxxgun" path="res://game/gui/components/dialog_menu/dialog_menu_option/dialog_menu_option.tscn" id="3_30v6t"]
+
+[sub_resource type="Theme" id="Theme_8r7gb"]
+
+[node name="DialogMenu" type="Control" unique_id=1473736094 groups=["popochiu_gui_component"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_8r7gb")
+script = ExtResource("2_d8486")
+option_scene = ExtResource("3_30v6t")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=609294993]
+custom_minimum_size = Vector2(0, 53)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -53.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer" unique_id=566093927]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="DialogOptionsContainer" type="VBoxContainer" parent="PanelContainer/ScrollContainer" unique_id=247447541]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_constants/separation = 1

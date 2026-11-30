@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cgj57f1qc0xbm"]
+
+[ext_resource type="Script" uid="uid://c2cya0fegatja" path="res://game/rooms/garden/room_garden.gd" id="1_geh88"]
+[ext_resource type="PackedScene" uid="uid://dbd5x343e2crg" path="res://game/rooms/garden/props/back/prop_back.tscn" id="2_414q1"]
+[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="3_hadjr"]
+[ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="4_b20y0"]
+[ext_resource type="PackedScene" path="res://game/rooms/garden/props/background/prop_background.tscn" id="90_bg"]
+[ext_resource type="Texture2D" uid="uid://bfemt22crcfr2" path="res://Assets/Background (in Process)/garden.png" id="91_bg"]
+[ext_resource type="PackedScene" path="res://game/rooms/garden/props/veggie1/prop_veggie1.tscn" id="d1_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/garden/props/veggie2/prop_veggie2.tscn" id="d1_1_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/garden/props/veggie3/prop_veggie3.tscn" id="d1_2_scn"]
+
+[node name="RoomGarden" type="Node2D" unique_id=354146275]
+script = ExtResource("1_geh88")
+script_name = "Garden"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=2055735304]
+
+[node name="Props" type="Node2D" parent="." unique_id=1293949984]
+
+[node name="Back" parent="Props" unique_id=1341915492 instance=ExtResource("2_414q1")]
+position = Vector2(160, 170)
+script = ExtResource("3_hadjr")
+target_room = "5Yard"
+texture = ExtResource("4_b20y0")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Background" parent="Props" unique_id=1202304108 instance=ExtResource("90_bg")]
+position = Vector2(160, 90)
+texture = ExtResource("91_bg")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Veggie1" parent="Props" instance=ExtResource("d1_0_scn")]
+position = Vector2(100, 128)
+
+[node name="Veggie2" parent="Props" instance=ExtResource("d1_1_scn")]
+position = Vector2(160, 140)
+
+[node name="Veggie3" parent="Props" instance=ExtResource("d1_2_scn")]
+position = Vector2(220, 126)
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1578007168]
+
+[node name="Regions" type="Node2D" parent="." unique_id=1936874138]
+
+[node name="Markers" type="Node2D" parent="." unique_id=2010375793]
+
+[node name="Characters" type="Node2D" parent="." unique_id=172191237]

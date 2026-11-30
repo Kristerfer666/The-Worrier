@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cgcq8h7f2lgoc"]
+
+[ext_resource type="Script" uid="uid://dbimqdqb6j52" path="res://game/rooms/bedroom/room_bedroom.gd" id="1_yl6fe"]
+[ext_resource type="PackedScene" uid="uid://c00skgvnpbmnv" path="res://game/rooms/bedroom/props/background/prop_background.tscn" id="2_dobob"]
+[ext_resource type="PackedScene" uid="uid://d1jnjbtf1v4ir" path="res://game/rooms/bedroom/hotspots/bed/hotspot_bed.tscn" id="2_mi3jg"]
+[ext_resource type="PackedScene" uid="uid://ciy2pidgn5l33" path="res://game/rooms/bedroom/hotspots/table/hotspot_table.tscn" id="3_3rbvc"]
+[ext_resource type="Texture2D" uid="uid://c4a0polcxlm" path="res://Assets/Background (in Process)/Bedroom.png" id="3_keusb"]
+[ext_resource type="PackedScene" uid="uid://gigj6s1dee46" path="res://game/rooms/bedroom/props/back/prop_back.tscn" id="4_b0qso"]
+[ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="5_7u1vy"]
+[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="5_keusb"]
+[ext_resource type="PackedScene" path="res://game/rooms/bedroom/props/column/prop_column.tscn" id="d3_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/bedroom/props/elder/prop_elder.tscn" id="d4_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/bedroom/props/mother_wake/prop_mother_wake.tscn" id="d5_0_scn"]
+
+[node name="RoomBedroom" type="Node2D" unique_id=668190046]
+script = ExtResource("1_yl6fe")
+script_name = "Bedroom"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=440372366]
+
+[node name="Props" type="Node2D" parent="." unique_id=1622241198]
+
+[node name="Background" parent="Props" unique_id=1303715432 instance=ExtResource("2_dobob")]
+position = Vector2(160, 90)
+texture = ExtResource("3_keusb")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+baseline = -1000
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Back" parent="Props" unique_id=1846033915 instance=ExtResource("4_b0qso")]
+position = Vector2(160, 170)
+script = ExtResource("5_keusb")
+target_room = "Hall"
+texture = ExtResource("5_7u1vy")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-2.0584335, -6.9859934, 1.9719849, -6.9859934, 2.0259933, -3.0284948, 6.060253, -2.9708633, 6.063877, 1.8855371, -0.03728676, 7.938916, -6.035059, 1.8279047, -6.013707, -2.9996786, -2.065897, -3.0284948)
+
+[node name="Column" parent="Props" instance=ExtResource("d3_0_scn")]
+position = Vector2(100, 92)
+visible = false
+clickable = false
+
+[node name="Elder" parent="Props" instance=ExtResource("d4_0_scn")]
+position = Vector2(170, 120)
+visible = false
+
+[node name="MotherWake" parent="Props" instance=ExtResource("d5_0_scn")]
+position = Vector2(170, 120)
+visible = false
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1050145589]
+
+[node name="Bed" parent="Hotspots" unique_id=1088911599 instance=ExtResource("2_mi3jg")]
+position = Vector2(160, 90)
+interaction_polygon = PackedVector2Array(-159.76419, 41.56118, -38.06215, 41.56118, -46.405884, 79.82618, -159.76419, 80.095345)
+
+[node name="Table" parent="Hotspots" unique_id=334326573 instance=ExtResource("3_3rbvc")]
+position = Vector2(160, 90)
+interaction_polygon = PackedVector2Array(21.600037, 10.07016, 70.73603, 10.095722, 109.6842, 33.43177, 109.96879, 46.76368, 65.09097, 47.190834, 21.862225, 21.821394)
+
+[node name="Regions" type="Node2D" parent="." unique_id=681710125]
+
+[node name="Markers" type="Node2D" parent="." unique_id=535768081]
+
+[node name="Characters" type="Node2D" parent="." unique_id=721806041]

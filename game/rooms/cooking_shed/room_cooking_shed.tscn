@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://bwtody82sdwob"]
+
+[ext_resource type="Script" uid="uid://d3wtfvgl4lneg" path="res://game/rooms/cooking_shed/room_cooking_shed.gd" id="1_wv2h5"]
+[ext_resource type="PackedScene" uid="uid://b7gsnjbo3mkdn" path="res://game/rooms/cooking_shed/props/back/prop_back.tscn" id="2_c0epb"]
+[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="3_ccbhj"]
+[ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="4_itfrb"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/background/prop_background.tscn" id="90_bg"]
+[ext_resource type="Texture2D" uid="uid://fiucephb020p" path="res://Assets/Background (in Process)/shed.png" id="91_bg"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/fire/prop_fire.tscn" id="d1_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/pot_a/prop_pot_a.tscn" id="d1_1_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/pot_b/prop_pot_b.tscn" id="d1_2_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/rice_vase/prop_rice_vase.tscn" id="d1_3_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/bucket/prop_bucket.tscn" id="d1_4_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/ground/prop_ground.tscn" id="cl_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/frag1/prop_frag1.tscn" id="cl_1_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/frag2/prop_frag2.tscn" id="cl_2_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/frag3/prop_frag3.tscn" id="cl_3_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/frag4/prop_frag4.tscn" id="cl_4_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/frag5/prop_frag5.tscn" id="cl_5_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/frag6/prop_frag6.tscn" id="cl_6_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/frag7/prop_frag7.tscn" id="cl_7_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/frag8/prop_frag8.tscn" id="cl_8_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/frag9/prop_frag9.tscn" id="cl_9_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/frag10/prop_frag10.tscn" id="cl_10_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/cooking_shed/props/melted_clay/prop_melted_clay.tscn" id="cl_11_scn"]
+
+[node name="RoomCookingShed" type="Node2D" unique_id=432680268]
+script = ExtResource("1_wv2h5")
+script_name = "CookingShed"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1865503208]
+
+[node name="Props" type="Node2D" parent="." unique_id=805516108]
+
+[node name="Back" parent="Props" unique_id=1355879402 instance=ExtResource("2_c0epb")]
+position = Vector2(160, 170)
+script = ExtResource("3_ccbhj")
+target_room = "4Yard"
+texture = ExtResource("4_itfrb")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Background" parent="Props" unique_id=1766765857 instance=ExtResource("90_bg")]
+position = Vector2(160, 90)
+texture = ExtResource("91_bg")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Ground" parent="Props" instance=ExtResource("cl_0_scn")]
+position = Vector2(160, 140)
+
+
+[node name="Fire" parent="Props" unique_id=28525618 instance=ExtResource("d1_0_scn")]
+position = Vector2(157, 98)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="PotA" parent="Props" unique_id=1797768910 instance=ExtResource("d1_1_scn")]
+position = Vector2(94, 124)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="PotB" parent="Props" unique_id=1303062497 instance=ExtResource("d1_2_scn")]
+position = Vector2(66, 143)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="RiceVase" parent="Props" unique_id=682482290 instance=ExtResource("d1_3_scn")]
+position = Vector2(253, 147)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="Bucket" parent="Props" unique_id=378100549 instance=ExtResource("d1_4_scn")]
+position = Vector2(234, 121)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="Frag1" parent="Props" instance=ExtResource("cl_1_scn")]
+position = Vector2(160, 140)
+visible = false
+
+[node name="Frag2" parent="Props" instance=ExtResource("cl_2_scn")]
+position = Vector2(160, 140)
+visible = false
+
+[node name="Frag3" parent="Props" instance=ExtResource("cl_3_scn")]
+position = Vector2(160, 140)
+visible = false
+
+[node name="Frag4" parent="Props" instance=ExtResource("cl_4_scn")]
+position = Vector2(160, 140)
+visible = false
+
+[node name="Frag5" parent="Props" instance=ExtResource("cl_5_scn")]
+position = Vector2(160, 140)
+visible = false
+
+[node name="Frag6" parent="Props" instance=ExtResource("cl_6_scn")]
+position = Vector2(160, 140)
+visible = false
+
+[node name="Frag7" parent="Props" instance=ExtResource("cl_7_scn")]
+position = Vector2(160, 140)
+visible = false
+
+[node name="Frag8" parent="Props" instance=ExtResource("cl_8_scn")]
+position = Vector2(160, 140)
+visible = false
+
+[node name="Frag9" parent="Props" instance=ExtResource("cl_9_scn")]
+position = Vector2(160, 140)
+visible = false
+
+[node name="Frag10" parent="Props" instance=ExtResource("cl_10_scn")]
+position = Vector2(160, 140)
+visible = false
+
+[node name="MeltedClay" parent="Props" instance=ExtResource("cl_11_scn")]
+position = Vector2(157, 122)
+visible = false
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=79199346]
+
+[node name="Regions" type="Node2D" parent="." unique_id=1175295964]
+
+[node name="Markers" type="Node2D" parent="." unique_id=74206272]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1982344356]

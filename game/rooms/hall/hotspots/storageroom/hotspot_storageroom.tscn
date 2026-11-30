@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cwl1mlx7w8jav"]
+
+[ext_resource type="Script" path="res://game/rooms/hall/hotspots/storageroom/hotspot_storageroom.gd" id="1_35jvj"]
+
+[node name="Storageroom" type="Area2D" unique_id=1914993157]
+script = ExtResource("1_35jvj")
+script_name = "Storageroom"
+description = "Storageroom"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1118140284]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

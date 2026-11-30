@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/popochiu/engine/objects/inventory_item/popochiu_inventory_item.tscn" id="1_base"]
+[ext_resource type="Script" path="res://game/inventory_items/fruit/inventory_item_fruit.gd" id="2_scr"]
+[ext_resource type="Texture2D" path="res://Assets/Props/fruit.png" id="3_tex"]
+
+[node name="ItemFruit" instance=ExtResource("1_base")]
+size_flags_vertical = 4
+texture = ExtResource("3_tex")
+script = ExtResource("2_scr")
+script_name = "Fruit"
+description = "Fruit"
+cursor = 10

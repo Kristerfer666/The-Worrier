@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://o45ve8nwe0gd"]
+
+[ext_resource type="Script" uid="uid://c0lwrp35esjn1" path="res://game/rooms/4_yard/room_4_yard.gd" id="1_i4kuw"]
+[ext_resource type="PackedScene" uid="uid://bx4jvln6t8jl1" path="res://game/rooms/4_yard/props/background/prop_background.tscn" id="2_f8wa0"]
+[ext_resource type="Texture2D" uid="uid://bwr75nqod33lq" path="res://Assets/Background (in Process)/4yard.png" id="3_01huk"]
+[ext_resource type="PackedScene" uid="uid://cgw126vujsvp7" path="res://game/rooms/4_yard/props/back/prop_back.tscn" id="4_pwdn3"]
+[ext_resource type="PackedScene" uid="uid://b6l48200jqd2" path="res://game/rooms/4_yard/hotspots/cooking_shed/hotspot_cooking_shed.tscn" id="4_vo464"]
+[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="5_01huk"]
+[ext_resource type="PackedScene" uid="uid://c4j7mr182gjih" path="res://game/rooms/4_yard/hotspots/chicken_coop/hotspot_chicken_coop.tscn" id="5_vo464"]
+[ext_resource type="PackedScene" uid="uid://c0k1xucnuqwqh" path="res://game/rooms/4_yard/hotspots/outer_garden/hotspot_outer_garden.tscn" id="6_cefbb"]
+[ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="6_klhhx"]
+[ext_resource type="PackedScene" path="res://game/rooms/4_yard/props/neighbour/prop_neighbour.tscn" id="d1_0_scn"]
+
+[node name="Room4Yard" type="Node2D" unique_id=1647848193]
+script = ExtResource("1_i4kuw")
+script_name = "4Yard"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1318752554]
+
+[node name="Props" type="Node2D" parent="." unique_id=1183726840]
+
+[node name="Background" parent="Props" unique_id=977816493 instance=ExtResource("2_f8wa0")]
+position = Vector2(160, 90)
+texture = ExtResource("3_01huk")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+baseline = -1000
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Back" parent="Props" unique_id=1712179176 instance=ExtResource("4_pwdn3")]
+position = Vector2(160, 170)
+script = ExtResource("5_01huk")
+target_room = "Hall"
+texture = ExtResource("6_klhhx")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(2.0434456, -7.0741425, 2.029789, -3.0506735, 6.086567, -2.9850378, 6.111168, 1.7509518, -0.007493973, 7.7245903, -6.012932, 1.790966, -5.9729195, -3.0106583, -2.0515919, -2.970644, -2.0708313, -7.026269)
+
+[node name="Neighbour" parent="Props" unique_id=616561016 instance=ExtResource("d1_0_scn")]
+position = Vector2(157, 51)
+scale = Vector2(0.3, 0.3)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1280245410]
+
+[node name="CookingShed" parent="Hotspots" unique_id=2146280676 instance=ExtResource("4_vo464")]
+position = Vector2(160, 90)
+interaction_polygon = PackedVector2Array(-160.58069, 12.642654, -55.042496, 11.917877, -77.14841, 55.487015, -160.21829, 55.12462)
+
+[node name="ChickenCoop" parent="Hotspots" unique_id=733948169 instance=ExtResource("5_vo464")]
+position = Vector2(160, 90)
+interaction_polygon = PackedVector2Array(55.04251, -9.825638, 158.76874, -8.376083, 158.76874, 53.675064, 77.5108, 54.39984, 55.591187, 13.125519)
+
+[node name="OuterGarden" parent="Hotspots" unique_id=1477419826 instance=ExtResource("6_cefbb")]
+position = Vector2(160, 90)
+interaction_polygon = PackedVector2Array(-32.293945, -31.569153, -13.574535, -31.36839, -11.163727, -41.578873, 12.377106, -41.57887, 15.071541, -31.084763, 32.65634, -31.206772, 46.427246, 0.40345764, -47.152023, 0.40345764)
+
+[node name="Regions" type="Node2D" parent="." unique_id=414488915]
+
+[node name="Markers" type="Node2D" parent="." unique_id=16654643]
+
+[node name="Characters" type="Node2D" parent="." unique_id=230719755]

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://xivwrnglt5cl"]
+
+[ext_resource type="Script" path="res://game/rooms/coop/room_coop_state.gd" id="1_23216"]
+
+[resource]
+resource_name = "Coop"
+script = ExtResource("1_23216")
+script_name = "Coop"
+scene = "res://game/rooms/coop/room_coop.tscn"

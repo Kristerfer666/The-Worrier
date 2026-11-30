@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/chicken/inventory_item_chicken_state.gd" id="1_kb3de"]
+
+[resource]
+resource_name = "Chicken"
+script = ExtResource("1_kb3de")
+script_name = "Chicken"
+scene = "res://game/inventory_items/chicken/inventory_item_chicken.tscn"

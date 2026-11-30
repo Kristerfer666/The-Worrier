@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://f8psotas2mvu"]
+
+[ext_resource type="Script" path="res://game/rooms/breaking/room_breaking_state.gd" id="1_eld2d"]
+
+[resource]
+resource_name = "Breaking"
+script = ExtResource("1_eld2d")
+script_name = "Breaking"
+scene = "res://game/rooms/breaking/room_breaking.tscn"

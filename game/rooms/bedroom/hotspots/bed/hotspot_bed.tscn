@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d1jnjbtf1v4ir"]
+
+[ext_resource type="Script" path="res://game/rooms/bedroom/hotspots/bed/hotspot_bed.gd" id="1_a3tlp"]
+
+[node name="Bed" type="Area2D" unique_id=1088911599]
+script = ExtResource("1_a3tlp")
+script_name = "Bed"
+description = "Bed"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1524774515]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

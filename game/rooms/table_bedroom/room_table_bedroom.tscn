@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://d0ki3ttj785d5"]
+
+[ext_resource type="Script" uid="uid://dyo03to3mardx" path="res://game/rooms/table_bedroom/room_table_bedroom.gd" id="1_t7v1t"]
+[ext_resource type="PackedScene" uid="uid://ccpqvvjfti1va" path="res://game/rooms/table_bedroom/props/back/prop_back.tscn" id="2_83li6"]
+[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="3_c2f5a"]
+[ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="4_ya6vk"]
+[ext_resource type="PackedScene" uid="uid://oihyed25nld" path="res://game/rooms/table_bedroom/props/background/prop_background.tscn" id="5_ya6vk"]
+[ext_resource type="Texture2D" uid="uid://dhl0xk3od3i6o" path="res://Assets/Background (in Process)/Table.png" id="6_asko5"]
+[ext_resource type="PackedScene" path="res://game/rooms/table_bedroom/props/window/prop_window.tscn" id="d4_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/table_bedroom/props/plank_a/prop_plank_a.tscn" id="d4_1_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/table_bedroom/props/plank_b/prop_plank_b.tscn" id="d4_2_scn"]
+
+[node name="RoomTableBedroom" type="Node2D" unique_id=1310252604]
+script = ExtResource("1_t7v1t")
+script_name = "TableBedroom"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1990372945]
+
+[node name="Props" type="Node2D" parent="." unique_id=2130331564]
+
+[node name="Back" parent="Props" unique_id=715446101 instance=ExtResource("2_83li6")]
+position = Vector2(160, 170)
+script = ExtResource("3_c2f5a")
+target_room = "Bedroom"
+texture = ExtResource("4_ya6vk")
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Background" parent="Props" unique_id=1045009383 instance=ExtResource("5_ya6vk")]
+position = Vector2(160, 90)
+texture = ExtResource("6_asko5")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Window" parent="Props" instance=ExtResource("d4_0_scn")]
+position = Vector2(160, 40)
+
+[node name="PlankA" parent="Props" instance=ExtResource("d4_1_scn")]
+position = Vector2(160, 25)
+visible = false
+scale = Vector2(5, 3)
+clickable = false
+
+[node name="PlankB" parent="Props" instance=ExtResource("d4_2_scn")]
+position = Vector2(160, 58)
+visible = false
+scale = Vector2(5, 3)
+clickable = false
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1205024735]
+
+[node name="Regions" type="Node2D" parent="." unique_id=120638636]
+
+[node name="Markers" type="Node2D" parent="." unique_id=1255181776]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1029635482]

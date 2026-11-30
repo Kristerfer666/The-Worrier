@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://bsspkjmwby7ht"]
+
+[ext_resource type="Script" path="res://game/rooms/cellar/room_cellar_state.gd" id="1_83bbr"]
+
+[resource]
+resource_name = "Cellar"
+script = ExtResource("1_83bbr")
+script_name = "Cellar"
+scene = "res://game/rooms/cellar/room_cellar.tscn"

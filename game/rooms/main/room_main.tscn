@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d0sxdgpm0swta"]
+
+[ext_resource type="Script" path="res://game/rooms/main/room_main.gd" id="1_3fo2h"]
+
+[node name="RoomMain" type="Node2D" unique_id=726525993]
+script = ExtResource("1_3fo2h")
+script_name = "Main"
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1199842082]
+
+[node name="Props" type="Node2D" parent="." unique_id=217157958]
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1821768952]
+
+[node name="Regions" type="Node2D" parent="." unique_id=1761556827]
+
+[node name="Markers" type="Node2D" parent="." unique_id=1029499185]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1645198829]

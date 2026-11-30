@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dc8aleybpfk7j"]
+
+[ext_resource type="Script" uid="uid://ovhdgqokjask" path="res://game/rooms/roof/room_roof.gd" id="1_b60vi"]
+[ext_resource type="PackedScene" uid="uid://dlyntvvbsh003" path="res://game/rooms/roof/props/background/prop_background.tscn" id="2_kcq8w"]
+[ext_resource type="Texture2D" uid="uid://bbwp3nu38lg8l" path="res://Assets/Background (in Process)/Roof.png" id="3_vjkri"]
+[ext_resource type="PackedScene" uid="uid://7u1mq4bndl35" path="res://game/rooms/roof/hotspots/back/hotspot_back.tscn" id="4_hwwsc"]
+[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="5_ixo7j"]
+[ext_resource type="Script" path="res://game/Shared/goto_room_hotspot.gd" id="hs_goto"]
+[ext_resource type="PackedScene" path="res://game/rooms/roof/props/roof_area/prop_roof_area.tscn" id="d4_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/roof/props/hay_patch1/prop_hay_patch1.tscn" id="d4_1_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/roof/props/hay_patch2/prop_hay_patch2.tscn" id="d4_2_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/roof/props/hay_patch3/prop_hay_patch3.tscn" id="d4_3_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/roof/props/hay_patch4/prop_hay_patch4.tscn" id="d4_4_scn"]
+
+[node name="RoomRoof" type="Node2D" unique_id=1938018588]
+script = ExtResource("1_b60vi")
+script_name = "Roof"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=2087040114]
+
+[node name="Props" type="Node2D" parent="." unique_id=593066036]
+
+[node name="Background" parent="Props" unique_id=28811529 instance=ExtResource("2_kcq8w")]
+position = Vector2(160, 90)
+texture = ExtResource("3_vjkri")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="RoofArea" parent="Props" instance=ExtResource("d4_0_scn")]
+position = Vector2(212, 135)
+
+[node name="HayPatch1" parent="Props" instance=ExtResource("d4_1_scn")]
+position = Vector2(95, 132)
+visible = false
+clickable = false
+
+[node name="HayPatch2" parent="Props" instance=ExtResource("d4_2_scn")]
+position = Vector2(155, 140)
+visible = false
+clickable = false
+
+[node name="HayPatch3" parent="Props" instance=ExtResource("d4_3_scn")]
+position = Vector2(215, 132)
+visible = false
+clickable = false
+
+[node name="HayPatch4" parent="Props" instance=ExtResource("d4_4_scn")]
+position = Vector2(275, 140)
+visible = false
+clickable = false
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=582811783]
+
+[node name="Back" parent="Hotspots" unique_id=1143076374 instance=ExtResource("4_hwwsc")]
+position = Vector2(160, 90)
+script = ExtResource("hs_goto")
+target_room = "Breaking"
+interaction_polygon = PackedVector2Array(-128.24759, 38.010414, -119.243416, 38.856266, -120.269325, 47.343327, -74.19671, 55.08427, -74.10345, 46.97027, -71.30552, 43.146427, -61.41954, 43.862694, -67.537834, 90.739784, -133.7406, 90.20458)
+
+[node name="Regions" type="Node2D" parent="." unique_id=887988508]
+
+[node name="Markers" type="Node2D" parent="." unique_id=39458088]
+
+[node name="Characters" type="Node2D" parent="." unique_id=56095196]

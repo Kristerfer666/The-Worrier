@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://2ublap5mt0re"]
+
+[ext_resource type="Script" uid="uid://vwxpwog7kdtr" path="res://game/rooms/storageroom/room_storageroom.gd" id="1_4cv1p"]
+[ext_resource type="PackedScene" uid="uid://bhlhp0joqqmbh" path="res://game/rooms/storageroom/props/background/prop_background.tscn" id="2_g1v03"]
+[ext_resource type="Texture2D" uid="uid://cpmr1xwh75w4x" path="res://Assets/Background (in Process)/storage.png" id="3_n34tc"]
+[ext_resource type="PackedScene" uid="uid://ckr7j03ndp57m" path="res://game/rooms/storageroom/props/back/prop_back.tscn" id="4_1xs3o"]
+[ext_resource type="PackedScene" uid="uid://qwvk3uqoxfc" path="res://game/rooms/storageroom/hotspots/cellar/hotspot_cellar.tscn" id="4_ao8nm"]
+[ext_resource type="PackedScene" uid="uid://couwrtx0au13f" path="res://game/rooms/storageroom/hotspots/shelf/hotspot_shelf.tscn" id="5_ao8nm"]
+[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="5_n34tc"]
+[ext_resource type="PackedScene" uid="uid://c62urdcavibcw" path="res://game/rooms/storageroom/hotspots/crack/hotspot_crack.tscn" id="6_75hp4"]
+[ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="6_stdbp"]
+[ext_resource type="PackedScene" path="res://game/rooms/storageroom/props/wall_crack/prop_wall_crack.tscn" id="cl_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/storageroom/props/column/prop_column.tscn" id="d3_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/storageroom/props/torch/prop_torch.tscn" id="d4_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/storageroom/props/hammer/prop_hammer.tscn" id="hammer_scn"]
+
+[node name="RoomStorageroom" type="Node2D" unique_id=1820143389]
+script = ExtResource("1_4cv1p")
+script_name = "Storageroom"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=541319860]
+
+[node name="Props" type="Node2D" parent="." unique_id=329514899]
+
+[node name="Background" parent="Props" unique_id=1917888719 instance=ExtResource("2_g1v03")]
+position = Vector2(160, 90)
+texture = ExtResource("3_n34tc")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+baseline = -1000
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Back" parent="Props" unique_id=914039225 instance=ExtResource("4_1xs3o")]
+position = Vector2(160, 90)
+script = ExtResource("5_n34tc")
+target_room = "Hall"
+texture = ExtResource("6_stdbp")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+cursor = 0
+interaction_polygon = PackedVector2Array(-6.0292625, -2.7902336, -2.0730572, -2.9793568, -1.9559841, -7.037897, 2.0635319, -7.037897, 2.0635319, -2.9793568, 6.068287, -3.063406, 6.0292625, 1.9316978, 0.15133476, 7.7913857, -5.951214, 1.8536491)
+
+[node name="Column" parent="Props" unique_id=1391002829 instance=ExtResource("d3_0_scn")]
+visible = false
+position = Vector2(160, 90)
+input_pickable = false
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+clickable = false
+
+[node name="Torch" parent="Props" unique_id=1965878967 instance=ExtResource("d4_0_scn")]
+visible = false
+position = Vector2(160, 90)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="Hammer" parent="Props" unique_id=725093109 instance=ExtResource("hammer_scn")]
+position = Vector2(160, 90)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="WallCrack" parent="Props" unique_id=914032936 instance=ExtResource("cl_0_scn")]
+z_index = -2
+position = Vector2(74, 110)
+input_pickable = false
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+clickable = false
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=370960415]
+
+[node name="Cellar" parent="Hotspots" unique_id=1561743984 instance=ExtResource("4_ao8nm")]
+position = Vector2(160, 90)
+interaction_polygon = PackedVector2Array(47.6239, 43.26935, 132.92264, 46.284042, 149.001, 82.00784, 51.978455, 87.367294)
+
+[node name="Shelf" parent="Hotspots" unique_id=1572913496 instance=ExtResource("5_ao8nm")]
+position = Vector2(160, 90)
+interaction_polygon = PackedVector2Array(-12.000015, -37.122437, 109.81003, -37.122437, 110.14499, 30.758072, -11.330078, 31.76297)
+
+[node name="Crack" parent="Hotspots" unique_id=788546644 instance=ExtResource("6_75hp4")]
+position = Vector2(160, 90)
+interaction_polygon = PackedVector2Array(-121.19885, -5.6356506, -100.31001, -23.458282, -84.47012, -26.068565, -84.47012, 44.491653, -123.20865, 67.26935)
+
+[node name="Regions" type="Node2D" parent="." unique_id=1278852939]
+
+[node name="Markers" type="Node2D" parent="." unique_id=732712549]
+
+[node name="Characters" type="Node2D" parent="." unique_id=177596060]

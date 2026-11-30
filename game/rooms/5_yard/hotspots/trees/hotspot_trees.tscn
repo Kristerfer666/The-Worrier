@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://brx48krndgr2u"]
+
+[ext_resource type="Script" path="res://game/rooms/5_yard/hotspots/trees/hotspot_trees.gd" id="1_nqe2v"]
+
+[node name="Trees" type="Area2D" unique_id=1478719675]
+script = ExtResource("1_nqe2v")
+script_name = "Trees"
+description = "Trees"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1380739101]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

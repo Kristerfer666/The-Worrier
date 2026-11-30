@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ds54asj645gwv"]
+
+[ext_resource type="Script" uid="uid://bv7f2bj3hlqry" path="res://game/rooms/trees/props/background/prop_background.gd" id="1_bg"]
+
+[node name="Background" type="Area2D" unique_id=287687482]
+z_index = -1
+input_pickable = false
+script = ExtResource("1_bg")
+script_name = "Background"
+description = "Background"
+clickable = false
+baseline = -90
+cursor = 1
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1811350714]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=429489614]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=836235860]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1166074012]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

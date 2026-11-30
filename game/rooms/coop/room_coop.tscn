@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ye72n7co847q"]
+
+[ext_resource type="Script" uid="uid://d30t8vu1d6q7h" path="res://game/rooms/coop/room_coop.gd" id="1_ttyib"]
+[ext_resource type="PackedScene" uid="uid://dg6mbqlyk2hd1" path="res://game/rooms/coop/props/back/prop_back.tscn" id="2_0iw4r"]
+[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="3_woxay"]
+[ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="4_l435q"]
+[ext_resource type="PackedScene" path="res://game/rooms/coop/props/background/prop_background.tscn" id="90_bg"]
+[ext_resource type="Texture2D" uid="uid://bkannrgr4t7bj" path="res://Assets/Background (in Process)/coop.png" id="91_bg"]
+[ext_resource type="PackedScene" path="res://game/rooms/coop/props/chicken1/prop_chicken1.tscn" id="d1_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/coop/props/chicken2/prop_chicken2.tscn" id="d1_1_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/coop/props/chicken3/prop_chicken3.tscn" id="d1_2_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/coop/props/egg/prop_egg.tscn" id="d4_0_scn"]
+
+[node name="RoomCoop" type="Node2D" unique_id=147470196]
+script = ExtResource("1_ttyib")
+script_name = "Coop"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1500011335]
+
+[node name="Props" type="Node2D" parent="." unique_id=1059886377]
+
+[node name="Back" parent="Props" unique_id=1475131722 instance=ExtResource("2_0iw4r")]
+position = Vector2(160, 170)
+script = ExtResource("3_woxay")
+target_room = "4Yard"
+texture = ExtResource("4_l435q")
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Background" parent="Props" unique_id=1975085882 instance=ExtResource("90_bg")]
+position = Vector2(160, 90)
+texture = ExtResource("91_bg")
+
+[node name="Chicken1" parent="Props" instance=ExtResource("d1_0_scn")]
+position = Vector2(90, 130)
+current_frame = 0
+
+[node name="Chicken2" parent="Props" instance=ExtResource("d1_1_scn")]
+position = Vector2(165, 142)
+current_frame = 1
+
+[node name="Chicken3" parent="Props" instance=ExtResource("d1_2_scn")]
+position = Vector2(235, 126)
+current_frame = 2
+
+[node name="Egg" parent="Props" instance=ExtResource("d4_0_scn")]
+position = Vector2(130, 152)
+visible = false
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=2144592382]
+
+[node name="Regions" type="Node2D" parent="." unique_id=1493015768]
+
+[node name="Markers" type="Node2D" parent="." unique_id=1870845233]
+
+[node name="Characters" type="Node2D" parent="." unique_id=743493428]

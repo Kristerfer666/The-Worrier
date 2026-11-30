@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bdsxvq6t76xms"]
+
+[ext_resource type="Script" path="res://game/rooms/breaking/hotspots/back/hotspot_back.gd" id="1_4amia"]
+
+[node name="Back" type="Area2D" unique_id=201484458]
+script = ExtResource("1_4amia")
+script_name = "Back"
+description = "Back"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1235608958]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

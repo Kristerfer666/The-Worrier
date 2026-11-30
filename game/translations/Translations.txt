@@ -1,0 +1,21 @@
+Translations
+
+keys,en,zh
+LANGUAGE,Language,语言
+Save,Save,保存
+Load,Load,读取
+History,History,记录
+Quit,Quit,退出
+Volume,Volume,音量
+Dialogue Speed,Dialogue Speed,文字速度
+Dialogue Advancement,Dialogue Advancement,对话推进
+Auto,Auto,自动
+Manual,Manual,手动
+Quit game,Quit game,退出游戏
+Are you sure you want to quit?,Are you sure you want to quit?,确定要退出吗？
+OK,OK,确定
+Cancel,Cancel,取消
+Game saved,Game saved,已保存
+Game loaded,Game loaded,已读取
+Choose a slot to...,Choose a slot to...,选择存档位……
+Nothing to show yet,Nothing to show yet,暂无内容

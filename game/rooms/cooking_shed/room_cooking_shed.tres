@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://dmtb00aajlw7g"]
+
+[ext_resource type="Script" path="res://game/rooms/cooking_shed/room_cooking_shed_state.gd" id="1_osxt3"]
+
+[resource]
+resource_name = "CookingShed"
+script = ExtResource("1_osxt3")
+script_name = "CookingShed"
+scene = "res://game/rooms/cooking_shed/room_cooking_shed.tscn"

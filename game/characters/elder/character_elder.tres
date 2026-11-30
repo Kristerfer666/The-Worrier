@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/characters/elder/character_elder_state.gd" id="1_wshwl"]
+
+[resource]
+resource_name = "Elder"
+script = ExtResource("1_wshwl")
+script_name = "Elder"
+scene = "res://game/characters/elder/character_elder.tscn"

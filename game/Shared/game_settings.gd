@@ -1,0 +1,66 @@
+class_name GameSettings
+extends Resource
+## All the numbers you might want to tweak, in one place.
+## Open res://game/settings.tres in the FileSystem dock and change them in the Inspector.
+
+@export_group("Testing")
+## Start the game on this day with the earlier days done (only in test runs from Godot).
+## 0 = normal start. 1-4 = that day, 5 = second half of Day 4, 6 = the last day.
+@export_range(0, 6) var debug_start_day := 0
+
+@export_group("Darkness and filters")
+## Tint over the whole game on the morning of Day 2.
+@export var day2_morning_filter := Color(0.82, 0.8, 0.86)
+## How dark the yard gets on Day 2 when the up arrow appears.
+@export var day2_yard_dark := Color(0.45, 0.42, 0.5)
+## Seconds each darkening step takes during the Day 2 conversation.
+@export var day2_darken_step_time := 2.5
+## Tint over the whole game after the eclipse (Day 3 on). Closer to black = darker.
+@export var after_eclipse_filter := Color(0.68, 0.64, 0.72)
+
+@export_group("Rain")
+@export var rain_amount := 160
+@export var storm_rain_amount := 400
+@export var rain_color := Color(0.75, 0.8, 0.9, 0.55)
+@export var rain_speed := 240.0
+
+@export_group("Cooking")
+## Where each pot rests on the cooking shed floor.
+@export var pot_a_home := Vector2(60, 150)
+@export var pot_b_home := Vector2(100, 158)
+## Where a pot sits when it's on the fire.
+@export var pot_fire_position := Vector2(160, 75)
+## Seconds before a full pot turns into rice or soup.
+@export var cook_time := 0.8
+## Seconds per frame of the fire animation.
+@export var fire_frame_time := 0.15
+
+@export_group("Chickens")
+## The patch of coop floor the chickens stay inside.
+@export var chicken_area := Rect2(60, 115, 200, 45)
+## Walking speed in pixels per second.
+@export var chicken_speed := 12.0
+## Seconds of walking (min, max).
+@export var chicken_walk_time := Vector2(0.4, 1.2)
+## Seconds standing still (min, max).
+@export var chicken_idle_time := Vector2(2.0, 5.0)
+
+@export_group("Clay")
+## Which frames of fragments_sheet.png a broken piece can show (picked at random, 0 = first frame).
+@export var fragment_frames: Array[int] = [0, 1]
+## How far apart the pieces land from where the container was smashed, in pixels.
+@export var fragment_scatter := 24.0
+## Pieces always land inside this part of the shed floor.
+@export var fragment_area := Rect2(40, 115, 240, 50)
+
+@export_group("Eclipse")
+## Seconds looking at the eclipse before the view shakes.
+@export var eclipse_stare_time := 2.5
+## How far the view shakes, in pixels.
+@export var eclipse_shake := 2.0
+## Seconds to fade to black when fainting.
+@export var eclipse_fade_time := 2.0
+
+@export_group("Ending")
+## Seconds for the final fade to black.
+@export var ending_fade_time := 4.0

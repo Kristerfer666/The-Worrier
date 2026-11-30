@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cnji55f1ef2cr"]
+
+[ext_resource type="Script" path="res://game/characters/player/character_player.gd" id="1_jil5h"]
+
+[node name="CharacterPlayer" type="Area2D" unique_id=948114171]
+script = ExtResource("1_jil5h")
+script_name = "Player"
+description = "Player"
+cursor = 8
+interaction_polygon = PackedVector2Array()
+
+[node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=1273137930]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=433947026]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=714960040]
+texture_filter = 1
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=474584895]
+visible = false
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=936650010]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

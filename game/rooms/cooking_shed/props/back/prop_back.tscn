@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b7gsnjbo3mkdn"]
+
+[ext_resource type="Script" path="res://game/rooms/cooking_shed/props/back/prop_back.gd" id="1_p85k0"]
+
+[node name="Back" type="Area2D" unique_id=1355879402]
+script = ExtResource("1_p85k0")
+script_name = "Back"
+description = "Back"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1407571376]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1589591907]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1184142370]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1720580462]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

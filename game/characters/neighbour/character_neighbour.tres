@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/characters/neighbour/character_neighbour_state.gd" id="1_db32v"]
+
+[resource]
+resource_name = "Neighbour"
+script = ExtResource("1_db32v")
+script_name = "Neighbour"
+scene = "res://game/characters/neighbour/character_neighbour.tscn"

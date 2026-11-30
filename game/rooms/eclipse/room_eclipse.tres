@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/rooms/eclipse/room_eclipse_state.gd" id="1_ty3uu"]
+
+[resource]
+resource_name = "Eclipse"
+script = ExtResource("1_ty3uu")
+script_name = "Eclipse"
+scene = "res://game/rooms/eclipse/room_eclipse.tscn"

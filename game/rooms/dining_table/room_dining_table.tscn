@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dlsrecarmhu2y"]
+
+[ext_resource type="Script" uid="uid://baspluptm7df4" path="res://game/rooms/dining_table/room_dining_table.gd" id="1_56mma"]
+[ext_resource type="PackedScene" uid="uid://bbu84pgkq5dtv" path="res://game/rooms/dining_table/props/back/prop_back.tscn" id="2_xrx0j"]
+[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="3_nlfwj"]
+[ext_resource type="Texture2D" uid="uid://cqodvth70g6mo" path="res://Assets/Extra/back_arrow.png" id="4_jcirc"]
+[ext_resource type="PackedScene" uid="uid://c71f1syq8rw2v" path="res://game/rooms/dining_table/props/background/prop_background.tscn" id="5_jcirc"]
+[ext_resource type="Texture2D" uid="uid://cg7nwuskfpih7" path="res://Assets/Background (in Process)/DiningTable.png" id="6_pj54i"]
+[ext_resource type="PackedScene" path="res://game/rooms/dining_table/props/mother/prop_mother.tscn" id="d1_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/dining_table/props/table_top/prop_table_top.tscn" id="d1_1_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/dining_table/props/bowl_l/prop_bowl_l.tscn" id="d1_2_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/dining_table/props/bowl_r/prop_bowl_r.tscn" id="d1_3_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/dining_table/props/table_rice_pot/prop_table_rice_pot.tscn" id="d1_4_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/dining_table/props/table_soup_pot/prop_table_soup_pot.tscn" id="d1_5_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/dining_table/props/neighbour/prop_neighbour.tscn" id="d4_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/dining_table/props/tea_l/prop_tea_l.tscn" id="d5_0_scn"]
+[ext_resource type="PackedScene" path="res://game/rooms/dining_table/props/tea_r/prop_tea_r.tscn" id="d5_1_scn"]
+
+[node name="RoomDiningTable" type="Node2D" unique_id=2082836028]
+script = ExtResource("1_56mma")
+script_name = "DiningTable"
+has_player = false
+width = 320
+height = 180
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=184243412]
+
+[node name="Props" type="Node2D" parent="." unique_id=1353043615]
+
+[node name="Back" parent="Props" unique_id=1147086773 instance=ExtResource("2_xrx0j")]
+position = Vector2(160, 170)
+script = ExtResource("3_nlfwj")
+target_room = "Hall"
+texture = ExtResource("4_jcirc")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Background" parent="Props" unique_id=407627449 instance=ExtResource("5_jcirc")]
+position = Vector2(160, 90)
+texture = ExtResource("6_pj54i")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Mother" parent="Props" unique_id=1229264857 instance=ExtResource("d1_0_scn")]
+visible = false
+position = Vector2(160, 58)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="TableTop" parent="Props" unique_id=797469672 instance=ExtResource("d1_1_scn")]
+position = Vector2(160, 125)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+baseline = -80
+
+[node name="BowlL" parent="Props" unique_id=1089157572 instance=ExtResource("d1_2_scn")]
+position = Vector2(141, 149)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="BowlR" parent="Props" unique_id=216580295 instance=ExtResource("d1_3_scn")]
+position = Vector2(174, 112)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="TableRicePot" parent="Props" unique_id=717263370 instance=ExtResource("d1_4_scn")]
+visible = false
+position = Vector2(75, 112)
+current_frame = 1
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="TableSoupPot" parent="Props" unique_id=1494992923 instance=ExtResource("d1_5_scn")]
+visible = false
+position = Vector2(245, 112)
+current_frame = 2
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
+
+[node name="Neighbour" parent="Props" instance=ExtResource("d4_0_scn")]
+position = Vector2(160, 50)
+visible = false
+
+[node name="TeaL" parent="Props" instance=ExtResource("d5_0_scn")]
+position = Vector2(125, 120)
+visible = false
+clickable = false
+
+[node name="TeaR" parent="Props" instance=ExtResource("d5_1_scn")]
+position = Vector2(195, 120)
+visible = false
+clickable = false
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=2091890037]
+
+[node name="Regions" type="Node2D" parent="." unique_id=506934647]
+
+[node name="Markers" type="Node2D" parent="." unique_id=448341988]
+
+[node name="Characters" type="Node2D" parent="." unique_id=570564384]

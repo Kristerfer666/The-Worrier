@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/cooking_shed/props/melted_clay/prop_melted_clay.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://Assets/Props/melted_clay.png" id="2_t"]
+
+[node name="MeltedClay" type="Area2D"]
+script = ExtResource("1_s")
+texture = ExtResource("2_t")
+script_name = "MeltedClay"
+description = "Melted clay"
+cursor = 1
+interaction_polygon = PackedVector2Array(-11, -9, 11, -9, 11, 9, -11, 9)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_t")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(-11, -9, 11, -9, 11, 9, -11, 9)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="."]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

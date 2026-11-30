@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://ilhdsra6qp8a"]
+
+[ext_resource type="Script" path="res://game/rooms/storageroom/room_storageroom_state.gd" id="1_t7ldo"]
+
+[resource]
+resource_name = "Storageroom"
+script = ExtResource("1_t7ldo")
+script_name = "Storageroom"
+scene = "res://game/rooms/storageroom/room_storageroom.tscn"

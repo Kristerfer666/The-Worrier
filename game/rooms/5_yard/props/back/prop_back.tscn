@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cnx5cp8guj6lw"]
+
+[ext_resource type="Script" path="res://game/rooms/5_yard/props/back/prop_back.gd" id="1_3i1ql"]
+
+[node name="Back" type="Area2D" unique_id=1106279462]
+script = ExtResource("1_3i1ql")
+script_name = "Back"
+description = "Back"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=196804530]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=182970949]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1088144412]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1708598411]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

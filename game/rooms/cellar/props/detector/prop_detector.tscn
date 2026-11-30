@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/cellar/props/detector/prop_detector.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://Assets/Props/Earth_detector_sheet.png" id="2_t"]
+
+[node name="Detector" type="Area2D"]
+script = ExtResource("1_s")
+texture = ExtResource("2_t")
+frames = 5
+script_name = "Detector"
+description = "Earth detector"
+cursor = 1
+interaction_polygon = PackedVector2Array(-25, -25, 25, -25, 25, 25, -25, 25)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_t")
+hframes = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(-25, -25, 25, -25, 25, 25, -25, 25)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="."]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

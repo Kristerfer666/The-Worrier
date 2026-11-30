@@ -1,0 +1,284 @@
+[gd_scene format=3 uid="uid://cnpoheycfylh8"]
+
+[ext_resource type="Theme" uid="uid://bygc0rgxeirlm" path="res://game/gui/resources/gui_theme.tres" id="1_jeul6"]
+[ext_resource type="Script" uid="uid://bbcg4u45wsaeo" path="res://game/gui/gui.gd" id="2_57o1i"]
+[ext_resource type="Texture2D" uid="uid://deyc82yos1jpk" path="res://game/gui/images/simple_click_cursor.png" id="3_tl1ue"]
+[ext_resource type="PackedScene" uid="uid://cbs5c2xafdwct" path="res://game/gui/components/simple_click_bar/simple_click_bar.tscn" id="4_qnvga"]
+[ext_resource type="PackedScene" uid="uid://dmkx0agy5fkdl" path="res://game/gui/components/hover_text/hover_text.tscn" id="5_jeqvj"]
+[ext_resource type="PackedScene" uid="uid://bpl3qjbxonfpb" path="res://addons/popochiu/engine/objects/gui/components/dialog_text/dialog_caption/dialog_caption.tscn" id="6_jeul6"]
+[ext_resource type="PackedScene" uid="uid://dorijynxxg31i" path="res://game/gui/components/dialog_menu/dialog_menu.tscn" id="7_b83v5"]
+[ext_resource type="PackedScene" uid="uid://ciw6h0x8aop8o" path="res://game/gui/components/system_text/system_text.tscn" id="8_75iei"]
+[ext_resource type="PackedScene" uid="uid://b8wj81vm2x0jd" path="res://game/gui/components/simple_click_settings_popup/simple_click_settings_popup.tscn" id="9_tneg5"]
+[ext_resource type="PackedScene" uid="uid://fmqf2subbiaj" path="res://game/gui/components/popups/save_and_load_popup/save_and_load_popup.tscn" id="10_wh5po"]
+[ext_resource type="PackedScene" uid="uid://c2eij03aexdrq" path="res://game/gui/components/popups/history_popup/history_popup.tscn" id="11_vmv0f"]
+[ext_resource type="PackedScene" uid="uid://dwqv77k2e8ldf" path="res://game/gui/components/popups/quit_popup/quit_popup.tscn" id="12_olwrx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jeul6"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1voy"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tl1ue"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnvga"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jeqvj"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jprg"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(576, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b83v5"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75iei"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tneg5"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wh5po"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmv0f"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olwrx"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57o1i"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unoue"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2iqn"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(416, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s50ci"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(448, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjqyy"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(480, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_be73h"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(512, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0m1b2"]
+atlas = ExtResource("3_tl1ue")
+region = Rect2(544, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_brng2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jeul6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1voy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tl1ue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tl1ue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1voy")
+}],
+"loop": 1,
+"name": &"active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnvga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jeqvj")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jprg")
+}],
+"loop": 1,
+"name": &"gui",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b83v5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75iei")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tneg5")
+}],
+"loop": 0,
+"name": &"look",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wh5po")
+}],
+"loop": 0,
+"name": &"none",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmv0f")
+}],
+"loop": 0,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olwrx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57o1i")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unoue")
+}],
+"loop": 0,
+"name": &"search",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2iqn")
+}],
+"loop": 0,
+"name": &"talk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s50ci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjqyy")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_be73h")
+}],
+"loop": 0,
+"name": &"use",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0m1b2")
+}],
+"loop": 0,
+"name": &"wait",
+"speed": 5.0
+}]
+
+[node name="GUI" type="Control" unique_id=494406279]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_jeul6")
+script = ExtResource("2_57o1i")
+
+[node name="Cursor" type="AnimatedSprite2D" parent="." unique_id=1033827138]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_brng2")
+animation = &"wait"
+
+[node name="SimpleClickBar" parent="." unique_id=538253794 instance=ExtResource("4_qnvga")]
+layout_mode = 1
+
+[node name="HoverText" parent="." unique_id=2095572242 instance=ExtResource("5_jeqvj")]
+layout_mode = 1
+anchors_preset = 10
+anchor_bottom = 0.0
+grow_vertical = 1
+hide_during_dialogs = true
+
+[node name="DialogCaption" parent="." unique_id=1268191593 instance=ExtResource("6_jeul6")]
+layout_mode = 1
+theme = ExtResource("1_jeul6")
+
+[node name="DialogMenu" parent="." unique_id=960255183 instance=ExtResource("7_b83v5")]
+visible = false
+layout_mode = 1
+theme = ExtResource("1_jeul6")
+
+[node name="SystemText" parent="." unique_id=425660452 instance=ExtResource("8_75iei")]
+layout_mode = 1
+
+[node name="Popups" type="Control" parent="." unique_id=1465035604]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SimpleClickSettingsPopup" parent="Popups" unique_id=2049468036 instance=ExtResource("9_tneg5")]
+visible = false
+layout_mode = 1
+
+[node name="SaveAndLoadPopup" parent="Popups" unique_id=915520538 instance=ExtResource("10_wh5po")]
+visible = false
+layout_mode = 1
+
+[node name="HistoryPopup" parent="Popups" unique_id=1458285790 instance=ExtResource("11_vmv0f")]
+visible = false
+layout_mode = 1
+
+[node name="QuitPopup" parent="Popups" unique_id=1093943502 instance=ExtResource("12_olwrx")]
+visible = false
+layout_mode = 1

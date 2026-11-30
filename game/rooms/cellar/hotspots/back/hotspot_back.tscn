@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://boioepav112hl"]
+
+[ext_resource type="Script" path="res://game/rooms/cellar/hotspots/back/hotspot_back.gd" id="1_t865k"]
+
+[node name="Back" type="Area2D" unique_id=2048351234]
+script = ExtResource("1_t865k")
+script_name = "Back"
+description = "Back"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=194640270]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
