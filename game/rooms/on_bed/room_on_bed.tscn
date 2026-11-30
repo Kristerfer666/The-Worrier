@@ -30,7 +30,7 @@ baseline = -1000
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
 [node name="Sleep" parent="Props" unique_id=1164772020 instance=ExtResource("d1_0_scn")]
-position = Vector2(160, 90)
+position = Vector2(160, 168)
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
 [node name="Column" parent="Props" unique_id=1592663351 instance=ExtResource("d3_0_scn")]

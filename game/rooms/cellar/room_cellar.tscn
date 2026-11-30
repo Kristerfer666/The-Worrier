@@ -4,10 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://b2mj06nexbkly" path="res://game/rooms/cellar/props/background/prop_background.tscn" id="2_0ydpi"]
 [ext_resource type="Texture2D" uid="uid://is2cm2ywmy" path="res://Assets/Background (in Process)/cellar.png" id="3_tc53l"]
 [ext_resource type="PackedScene" uid="uid://boioepav112hl" path="res://game/rooms/cellar/hotspots/back/hotspot_back.tscn" id="4_s023x"]
-[ext_resource type="Script" uid="uid://b7nexar7kgjwn" path="res://game/Shared/back_room.gd" id="5_its1t"]
-[ext_resource type="Script" path="res://game/Shared/goto_room_hotspot.gd" id="hs_goto"]
 [ext_resource type="PackedScene" path="res://game/rooms/cellar/props/detector_spot/prop_detector_spot.tscn" id="d4_0_scn"]
 [ext_resource type="PackedScene" path="res://game/rooms/cellar/props/detector/prop_detector.tscn" id="d4_1_scn"]
+[ext_resource type="Script" uid="uid://1crvibgdqop2" path="res://game/Shared/goto_room_hotspot.gd" id="hs_goto"]
 
 [node name="RoomCellar" type="Node2D" unique_id=229559978]
 script = ExtResource("1_deygq")
@@ -26,13 +25,16 @@ texture = ExtResource("3_tc53l")
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
-[node name="DetectorSpot" parent="Props" instance=ExtResource("d4_0_scn")]
+[node name="DetectorSpot" parent="Props" unique_id=308553046 instance=ExtResource("d4_0_scn")]
 position = Vector2(170, 135)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
-[node name="Detector" parent="Props" instance=ExtResource("d4_1_scn")]
-position = Vector2(170, 128)
+[node name="Detector" parent="Props" unique_id=2128253506 instance=ExtResource("d4_1_scn")]
 visible = false
-scale = Vector2(0.6, 0.6)
+position = Vector2(170, 128)
+scale = Vector2(1.1, 1.1)
+input_pickable = false
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 clickable = false
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=5073373]

@@ -19,6 +19,9 @@ func _on_room_entered() -> void:
 	for h in $Hotspots.get_children():
 		h.clickable = not gone
 	$Props/Neighbour.visible = Globals.day in [1, 2] or (Globals.day == 4 and Globals.d4.neighbour == 0)
+	# Seen from a distance only: no hover, no click (you talk to him in 5Yard).
+	$Props/Neighbour.clickable = false
+	$Props/Neighbour.description = ""
 	modulate = Globals.DARK if Globals.day == 2 and Globals.sky_dark else Color.WHITE
 
 

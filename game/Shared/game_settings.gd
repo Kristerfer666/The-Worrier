@@ -53,6 +53,12 @@ extends Resource
 ## Pieces always land inside this part of the shed floor.
 @export var fragment_area := Rect2(40, 115, 240, 50)
 
+## Seconds between chicken sounds (min, max). They're quiet when it rains.
+@export var chicken_sound_gap := Vector2(3.0, 7.0)
+## Loudness in the coop, and from a distance in the near yard.
+@export var chicken_volume_db := -4.0
+@export var chicken_far_volume_db := -16.0
+
 @export_group("Eclipse")
 ## Seconds looking at the eclipse before the view shakes.
 @export var eclipse_stare_time := 2.5
@@ -60,6 +66,17 @@ extends Resource
 @export var eclipse_shake := 2.0
 ## Seconds to fade to black when fainting.
 @export var eclipse_fade_time := 2.0
+
+@export_group("Weather sounds")
+## Loudness of the rain loop, and of the heavier storm loop, in decibels (0 = as made, -6 = half).
+@export var rain_volume_db := -6.0
+@export var storm_volume_db := -2.0
+## Loudness of thunder.
+@export var thunder_volume_db := 0.0
+## How much quieter thunder is indoors (the rain is the same everywhere).
+@export var indoor_volume_db := -3.0
+## Muffles thunder indoors: 20000 = not muffled, lower = more muffled (e.g. 2000).
+@export var indoor_muffle_hz := 20000.0
 
 @export_group("Lightning")
 ## Seconds between lightning flashes right after the rain starts (min, max).

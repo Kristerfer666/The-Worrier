@@ -42,7 +42,7 @@ const EMPTY_STRING := ""
 
 static var signal_bus := PopochiuSignalBus.new()
 # Looked up by name so exported games (which have no editor) can still compile this script.
-static var ei = Engine.get_singleton("EditorInterface") if Engine.has_singleton("EditorInterface") else null
+static var ei = Engine.get_singleton("EditorInterface") if Engine.is_editor_hint() else null
 static var undo_redo = null  # EditorUndoRedoManager (editor only)
 static var dock: Panel = null
 

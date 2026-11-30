@@ -18,6 +18,7 @@ func _ready() -> void:
 	add_child(_filter)
 	update_filter()
 	_setup_rain()
+	_setup_weather_sound()
 	if OS.is_debug_build() and settings.debug_start_day > 1:
 		_debug_first_jump.call_deferred()
 
@@ -480,6 +481,8 @@ func _setup_rain() -> void:
 
 func _process(delta: float) -> void:
 	_lightning(delta)
+	_weather_sound(delta)
+	_chicken_sounds(delta)
 	if not _rain: return
 	var show_rain: bool = day == 4 and raining and not doomsday_black and is_instance_valid(R.current) and R.current.script_name in OUTDOOR
 	_rain.visible = show_rain
@@ -487,6 +490,92 @@ func _process(delta: float) -> void:
 	if storm != _rain_storm:
 		_rain_storm = storm
 		_rain.amount = settings.storm_rain_amount if storm else settings.rain_amount
+
+
+# ---- Weather sounds ----------------------------------------------------------------------------
+const RAIN_LOOP := preload("res://Assets/Audio/rain_loop.wav")
+const STORM_LOOP := preload("res://Assets/Audio/storm_loop.wav")
+const THUNDERS := [preload("res://Assets/Audio/thunder_1.wav"), preload("res://Assets/Audio/thunder_2.wav"), preload("res://Assets/Audio/thunder_3.wav")]
+var _rain_sound: AudioStreamPlayer
+var _muffle: AudioEffectLowPassFilter
+
+## Thunder plays on its own "Weather" bus, which can be muffled indoors. The rain sounds the same
+## in every room.
+func _setup_weather_sound() -> void:
+	AudioServer.add_bus()
+	var bus := AudioServer.bus_count - 1
+	AudioServer.set_bus_name(bus, "Weather")
+	AudioServer.set_bus_send(bus, "Master")
+	_muffle = AudioEffectLowPassFilter.new()
+	_muffle.cutoff_hz = 20000.0
+	AudioServer.add_bus_effect(bus, _muffle)
+	_rain_sound = AudioStreamPlayer.new()
+	add_child(_rain_sound)
+
+
+func _indoors() -> bool:
+	return is_instance_valid(R.current) and not R.current.script_name in OUTDOOR
+
+
+func _weather_sound(delta: float) -> void:
+	if not _rain_sound: return
+	var indoors := _indoors()
+	_muffle.cutoff_hz = move_toward(_muffle.cutoff_hz, settings.indoor_muffle_hz if indoors else 20000.0, delta * 40000.0)
+	if not (rainy() and not doomsday_black):
+		if _rain_sound.playing: _rain_sound.stop()
+		return
+	var stream: AudioStream = STORM_LOOP if storm else RAIN_LOOP
+	if _rain_sound.stream != stream or not _rain_sound.playing:
+		_rain_sound.stream = stream
+		_rain_sound.volume_db = -30.0
+		_rain_sound.play()
+	var target: float = settings.storm_volume_db if storm else settings.rain_volume_db  # same in every room
+	_rain_sound.volume_db = move_toward(_rain_sound.volume_db, target, delta * 20.0)
+
+
+## Plays a roll of thunder (also used for crashes). [param volume_db] is added to the thunder
+## loudness; [param pitch] above 1 makes it sharper and shorter.
+func thunder(volume_db := 0.0, pitch := 1.0, delay := 0.0) -> void:
+	if delay > 0.0: await get_tree().create_timer(delay).timeout
+	if doomsday_black: return
+	var p := AudioStreamPlayer.new()
+	p.stream = THUNDERS.pick_random()
+	p.bus = "Weather"
+	p.pitch_scale = pitch
+	p.volume_db = settings.thunder_volume_db + volume_db + (settings.indoor_volume_db if _indoors() else 0.0)
+	p.add_to_group("thunder")
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+
+
+## Chickens cluck now and then in the coop (and faintly from the near yard), but not in the rain.
+## Chicken sounds by IMadeIt (OpenGameArt), CC-BY 3.0 - see CREDITS.md. Mostly calm clucks, sometimes a squawk.
+const CLUCKS := [preload("res://Assets/Audio/chicken_clucks.wav"), preload("res://Assets/Audio/chicken_clucks.wav"), preload("res://Assets/Audio/chicken_clucks.wav"), preload("res://Assets/Audio/chicken_squawk.wav")]
+var _cluck_t := 1.0
+
+func _chicken_sounds(delta: float) -> void:
+	if not (E.in_room and is_instance_valid(R.current)): return
+	var room: String = R.current.script_name
+	if not room in ["Coop", "4Yard"] or raining or chickens_gone.size() >= 3:
+		return
+	_cluck_t -= delta
+	if _cluck_t > 0.0: return
+	_cluck_t = randf_range(settings.chicken_sound_gap.x, settings.chicken_sound_gap.y)
+	var p := AudioStreamPlayer.new()
+	p.stream = CLUCKS.pick_random()
+	p.pitch_scale = randf_range(0.9, 1.15)  # three different chickens
+	p.volume_db = settings.chicken_volume_db if room == "Coop" else settings.chicken_far_volume_db
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+
+
+## Silence: no rain, no thunder (the screen has gone black at the end).
+func stop_weather_sounds() -> void:
+	if _rain_sound: _rain_sound.stop()
+	for p in get_tree().get_nodes_in_group("thunder"):
+		p.queue_free()
 
 
 # ---- Lightning ---------------------------------------------------------------------------------
@@ -518,6 +607,8 @@ func _lightning(delta: float) -> void:
 		tw.tween_interval(randf_range(0.04, 0.1))
 		tw.tween_property(room, "modulate", Color(k, k, k) * 0.8, 0.03)
 		tw.tween_property(room, "modulate", Color.WHITE, 0.25)
+	# Thunder follows: far away and late at first, close and loud near the end.
+	thunder(lerpf(-5.0, 0.0, p), randf_range(0.9, 1.1), lerpf(1.2, 0.1, p) + randf() * 0.3)
 
 
 ## Shakes the current room for a moment (crashes, the storm).

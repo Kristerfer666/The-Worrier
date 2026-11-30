@@ -73,12 +73,14 @@ func _doomsday() -> void:
 	fx.add_child(rock)
 	rock.position = Vector2(230, -20)
 	rock.scale = Vector2.ONE * 0.4
+	Globals.thunder(4.0, 0.7, st.final_asteroid_time * 0.6)  # a huge roar as it comes
 	var tw := create_tween().set_parallel()
 	tw.tween_property(rock, "position", Vector2(160, 90), st.final_asteroid_time).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	tw.tween_property(rock, "scale", Vector2.ONE * 40.0, st.final_asteroid_time).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_EXPO)
 	tw.tween_property(rock, "rotation", randf_range(-1.0, 1.0), st.final_asteroid_time)
 	await tw.finished
 	# Black.
+	Globals.stop_weather_sounds()
 	Globals.doomsday_black = true
 	modulate = Color.BLACK
 	await get_tree().create_timer(st.final_black_time).timeout
@@ -139,6 +141,7 @@ func _crash(fx: Node2D, rock: Node2D, size: int, near: bool) -> void:
 	fx.add_child(dirt)
 	get_tree().create_timer(1.2).timeout.connect(dirt.queue_free)
 	Globals.shake(2.5 if near else 1.0, 0.25 if near else 0.12)
+	Globals.thunder(-2.0 if near else -12.0, randf_range(1.3, 1.8) if near else randf_range(1.6, 2.2))
 	if near: Globals.flash()
 
 

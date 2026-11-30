@@ -93,6 +93,7 @@ func _day4_door_scene() -> void:
 			await Globals.say(l[0], l[1])
 		# Crash, popping, ringing.
 		await E.wait(0.5)
+		Globals.thunder(3.0, 0.8)
 		Globals.flash()
 		await Globals.shake(4.0, 1.2)
 		d.mother = 1
@@ -106,6 +107,7 @@ func hit_door() -> void:
 	await Globals.shake(2.0, 0.2)
 	if d.door_hits == Globals.MOTHER_FALL_HIT:
 		Globals.storm = true
+		Globals.thunder(3.0, 0.85)
 		Globals.flash()
 		await Globals.shake(5.0, 1.5)
 		await Globals.say("Mother", "D4_M_FALL")

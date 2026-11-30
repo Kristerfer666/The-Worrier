@@ -27,6 +27,7 @@ position = Vector2(160, 170)
 script = ExtResource("3_c2f5a")
 target_room = "Bedroom"
 texture = ExtResource("4_ya6vk")
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
 [node name="Background" parent="Props" unique_id=1045009383 instance=ExtResource("5_ya6vk")]
@@ -35,25 +36,31 @@ texture = ExtResource("6_asko5")
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
-[node name="Window" parent="Props" instance=ExtResource("d4_0_scn")]
+[node name="Window" parent="Props" unique_id=2145057385 instance=ExtResource("d4_0_scn")]
 position = Vector2(160, 40)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
-[node name="PlankA" parent="Props" instance=ExtResource("d4_1_scn")]
+[node name="PlankA" parent="Props" unique_id=87745439 instance=ExtResource("d4_1_scn")]
+visible = false
 position = Vector2(160, 25)
-visible = false
 scale = Vector2(5, 3)
+input_pickable = false
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 clickable = false
 
-[node name="PlankB" parent="Props" instance=ExtResource("d4_2_scn")]
+[node name="PlankB" parent="Props" unique_id=1656030774 instance=ExtResource("d4_2_scn")]
+visible = false
 position = Vector2(160, 58)
-visible = false
 scale = Vector2(5, 3)
+input_pickable = false
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 clickable = false
 
-[node name="Detector" parent="Props" instance=ExtResource("pd_0_scn")]
-position = Vector2(160, 128)
+[node name="Detector" parent="Props" unique_id=2085017540 instance=ExtResource("pd_0_scn")]
 visible = false
-scale = Vector2(0.75, 0.75)
+position = Vector2(160, 128)
+scale = Vector2(1.2, 1.2)
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1205024735]
 

@@ -66,6 +66,10 @@ func _show_day_intro() -> void:
 		await Globals.say("Elder", "D3_E_5")
 		await Globals.say("Player", "D3_P_1")
 		await Globals.say("Player", "D3_P_2")
+		await Globals.say("Player", "D3_P_3")
+	# Day 4: the columns aren't enough. He thinks of the roof.
+	if Globals.day == 4 and Globals.d4.roof_hay == 0 and not Globals.d4.hammer_taken:
+		await Globals.say("Player", "D4_P_START")
 	# The last day: Mother is by the bed.
 	if Globals.day == 5 and not Globals.woke_last_day:
 		Globals.woke_last_day = true
