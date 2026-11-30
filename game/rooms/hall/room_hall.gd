@@ -67,13 +67,15 @@ func mother_arrives() -> void:
 #region Day 4 ######################################################################################
 func refresh() -> void:
 	var d: Dictionary = Globals.d4
-	# The door sits behind the hall background, in the gap left for it.
-	# Frame 0 normal, 1 one plank, 2 sealed, 3-6 broken by the hammer.
+	# The door sits in the doorway, in front of the hall background.
+	# Frame 0 normal, 1 one plank, 2 sealed, 3-7 broken by the hammer.
 	var hits: int = d.door_hits
 	# Once the door is broken, the yard is gone: the door leads nowhere.
 	var gone: bool = Globals.day == 4 and hits >= Globals.DOOR_HITS
 	$Hotspots/Door.clickable = not gone
-	$Props/Background.current_frame = 1 if gone else 0  # through the broken door: the eclipse
+	# Once Mother is out in the storm, the eclipse is outside: it shows through the cracks as you
+	# break the door.
+	$Props/Background.current_frame = 1 if Globals.day == 4 and (d.mother >= 3 or hits > 0) else 0
 	if Globals.day != 4:
 		$Props/FrontDoor.current_frame = 0
 	elif hits > 0:

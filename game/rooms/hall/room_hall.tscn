@@ -43,8 +43,7 @@ obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector
 clickable = false
 
 [node name="FrontDoor" parent="Props" unique_id=602559259 instance=ExtResource("d4_0_scn")]
-z_index = -2
-position = Vector2(161, 80.00001)
+position = Vector2(161, 80)
 scale = Vector2(0.65, 0.65)
 input_pickable = false
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
