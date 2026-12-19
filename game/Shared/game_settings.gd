@@ -57,7 +57,7 @@ extends Resource
 @export var chicken_sound_gap := Vector2(3.0, 7.0)
 ## Loudness in the coop, and from a distance in the other outdoor rooms.
 @export var chicken_volume_db := -4.0
-@export var chicken_far_volume_db := -16.0
+@export var chicken_far_volume_db := -12.0
 
 @export_group("Eclipse")
 ## Seconds looking at the eclipse before the view shakes.
@@ -69,7 +69,7 @@ extends Resource
 
 @export_group("Music and ambience")
 ## Background music loudness (very quiet).
-@export var music_volume_db := -20.0
+@export var music_volume_db := -10.0
 ## Seconds after leaving the bedroom on a new day before the song starts.
 @export var music_start_delay := 10.0
 ## Seconds the song takes to fade in, and to fade out (near its end, or on going back to bed).
@@ -77,8 +77,8 @@ extends Resource
 ## Seconds of quiet before the song plays again after it ends. -1 = once per day only.
 @export var music_repeat_gap := 60.0
 ## Cicadas and birds, in every room while it's dry (they go quiet in the rain and the eclipse).
-@export var cicada_volume_db := -30.0
-@export var bird_volume_db := -24.0
+@export var cicada_volume_db := -18.0
+@export var bird_volume_db := -14.0
 ## Seconds between bird chirps (min, max).
 @export var bird_gap := Vector2(4.0, 12.0)
 ## How fast music and ambience fade in and out (decibels per second).
